@@ -1,0 +1,82 @@
+!source "stdlib/stdlib.a"
+!source "stdlib/LongBranches.a"
+
+CartSelectBank_ProcessorPort = ProcessorPortDefault
+CartKillBank_ProcessorPort = ProcessorPortDefault
+
+
+!source "MakeCart/asm/GMod2_Macros.a"
+!to "target/ZorkIIIMainPatched.prg", cbm
+!sal
+!sl "target/ZorkIIIMainPatched.map"
+!svl "target/ZorkIIIMainPatched.lbl"
+!pdb "target/ZorkIIIMainPatched.pdb"
+!cpu 6510
+!ct pet
+
+!initmem $20
+
+* = SCREENRAM
+!scr "zork iii cart patches by martin piper"
+
+* = $800
+start
+	; We want to start running the game code without the cartridge enabled
+	+MACRO_CartKillBankWithBankSelect
+	; Since we use the auto-extracting compression, which clobbers zeropage, make sure the zeropage and kernal is initalised properly
+	+InitKERNALIOSlowFull_AXY
+	; Since the above clears ZPExTapeIOBuffer we copy the hook code after
+	+MCopyMemoryPageStartEndDest .hookCodeStart , .hookCodeEnd , ZPExTapeIOBuffer
+	jmp $c00
+
+.hookCodeStart
+!pseudopc ZPExTapeIOBuffer {
+LoadSector
+	jsr $231b	; Still call the replaced routine to calculate the disk sector, we might need it later on
+	lda ZPProcessorPort
+	pha
+	; Calculate the cartridge bank
+	lda $69
+	sta .sectorHiTemp
+	lda $68
+	; Divide into full cart banks of kSize_8K
+!for .i , 5 {
+	ror .sectorHiTemp
+	ror
+}
+	; Offset bank because the first bank is the boot code
+	clc
+	adc #1
+	+MACRO_CartSelectBank_8K_NoSEI_A
+	; Get the offset within the bank
+	lda $68
+	and #(>kSize_8K)-1
+	ora #>C64Cartridge_Lo_8K
+	sta .smSource+1
+	ldy #0
+.cl1
+.smSource = *+1
+	lda C64Cartridge_Lo_8K,y
+	sta ($6a),y
+	iny
+	bne .cl1
+	
+	+MACRO_CartKillBankWithBankSelect
+	pla
+	sta ZPProcessorPort
+	clc	; No error return
+	rts
+.sectorHiTemp
+	!by 0
++MGuardAgainstUpwards * , ZPExTapeIOBufferEnd
+}
+.hookCodeEnd
+
+* = $c00
+!bin "ZorkIII c00.prg" , , 2
+
+!disablesegmentcheck
+; Hook the load sector
+* = $22ef
+	jmp LoadSector
+!enablesegmentcheck
