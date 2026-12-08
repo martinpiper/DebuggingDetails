@@ -156,6 +156,10 @@ MyCHROUT
 	bne .notCR
 
 .doCRNow
+	; Ignore any CR until we have output something...
+	lda .anyCharOutput
+	beq .notCR
+
 	jsr FontCarriageReturn
 	jsr CheckForBottomOfPage
 	jmp .skipCharacter
@@ -211,6 +215,8 @@ MyCHROUT
 .notHi1
 
 	jsr CheckForBottomOfPage
+	
+	+MByteValueToAddress_A 1 , .anyCharOutput
 
 	jsr FontSetupFromXYPos
 
@@ -307,6 +313,8 @@ CheckForBottomOfPage
 .calculatedWordLength !by 0
 .tempXPosCalc !by 0
 .previousChar !by 0
+.anyCharOutput !by 0
+
 
 
 CharacterOrderingTab !raw "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789~`!@#$%^&*()-=_+[]*{}|;':*,./<>?"
