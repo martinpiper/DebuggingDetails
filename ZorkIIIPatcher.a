@@ -120,9 +120,9 @@ FontTable = FontData + 1
 !bin "HelpViewer/TimesNewRoman10.cft"
 
 ; Variables in zeropage carefully chosen to avoid conflicts with the game code
-letterDrawToAddr		= $26
+letterDrawToAddr		= $8b
 letterDrawToWorkAddr	!word 0
-letterDrawToWork2Addr	= $28
+letterDrawToWork2Addr	= $8d
 
 drawingXPosLo !by 0
 drawingXPosHi !by 0
@@ -165,7 +165,7 @@ MyCHROUT
 .renderWord
 	lda .convertedWordLength
 	beq .skipCharacter
-
+	
 	lda #4
 	jsr FontMoveXPosRight
 
@@ -175,7 +175,7 @@ MyCHROUT
 	ldy .convertedWordLength
 	jsr FontWordLength
 	sta .calculatedWordLength
-	
+
 	; Check for word wrapping
 	clc
 	adc drawingXPosLo
@@ -188,16 +188,19 @@ MyCHROUT
 	bcc .notHi1
 	jsr FontCarriageReturn
 
+.notHi1
+
 	; If this wraps off the bottom of the page...
 	lda drawingYPos
 	cmp #185
-	bcc .notHi1
+	bcc .notPage
 
 	; Bottom of the page...
 	lda #0
 	sta drawingYPos
-
-.notHi1
+	
+	jsr ClearBitmapScreen
+.notPage
 
 	jsr FontSetupFromXYPos
 
