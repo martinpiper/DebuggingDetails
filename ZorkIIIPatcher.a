@@ -146,11 +146,29 @@ MyCHROUT
 	pha
 	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
 
+	lda .smBackupChar
+	cmp #'>'
+	beq .doCRNow
+	cmp #$0d
+	bne .notCR
+	lda .previousChar
+	cmp #$0d
+	bne .notCR
+
+.doCRNow
+	jsr FontCarriageReturn
+	jsr CheckForBottomOfPage
+	jmp .skipCharacter
+
+.notCR
+	
 	; Build a converted whole word into a temporary buffer
 	ldx .smBackupChar
 	cpx #$0d
 	beq .renderWord
 	cpx #' '
+	beq .renderWord
+	cpx #'>'
 	beq .renderWord
 
 	lda CharacterReverseOrderingTab,x
@@ -168,6 +186,7 @@ MyCHROUT
 	
 	lda #4
 	jsr FontMoveXPosRight
+	jsr CheckForBottomOfPage
 
 	; Find the length of the word
 	lda #<.convertedWord
@@ -186,21 +205,12 @@ MyCHROUT
 	lda .tempXPosCalc
 	cmp #<320
 	bcc .notHi1
+
 	jsr FontCarriageReturn
 
 .notHi1
 
-	; If this wraps off the bottom of the page...
-	lda drawingYPos
-	cmp #185
-	bcc .notPage
-
-	; Bottom of the page...
-	lda #0
-	sta drawingYPos
-	
-	jsr ClearBitmapScreen
-.notPage
+	jsr CheckForBottomOfPage
 
 	jsr FontSetupFromXYPos
 
@@ -220,12 +230,18 @@ MyCHROUT
 	
 	lda .calculatedWordLength
 	jsr FontMoveXPosRight
+	jsr CheckForBottomOfPage
 	+MByteValueToAddress_A 0 , .convertedWordLength
 
 .skipCharacter
 	pla
 	sta ZPProcessorPort
 	cli
+
+	; And update the previous char
+	lda .smBackupChar
+	sta .previousChar
+
 
 .exitCHROUT
 .smX = *+1
@@ -237,11 +253,60 @@ MyCHROUT
 BackupCHROUT = *+1
 	jmp $1234
 
+kLinesToScroll = 12
+kLinesToClear = VIC2ScreenCharsHeight - kLinesToScroll
+CheckForBottomOfPage
+	; If this wraps off the bottom of the page...
+	lda drawingYPos
+	cmp #185
+	bcc .notPage
+	
+	sec
+	sbc #kLinesToScroll * VIC2CharsHiresPixelsY
+	sta drawingYPos
+;	+MByteValueToAddress_A kLinesToScroll * VIC2CharsHiresPixelsY , drawingYPos
+
+	+MWordValueToAddress_A BitmapPixels + (kLinesToScroll * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY) , .smcl1
+	+MWordValueToAddress_A BitmapPixels , .smcl2
+
+	ldy #>(kLinesToClear * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY)
+	ldx #0
+.scl1
+.smcl1=*+1
+	lda $1234,x
+.smcl2=*+1
+	sta $1234,x
+	inx
+	bne .scl1
+	inc .smcl1+1
+	inc .smcl2+1
+	dey
+	bpl .scl1
+
+	; And clear the bottom of the display
+	+MWordValueToAddress_A BitmapPixels + ((kLinesToScroll+1) * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY) , .smcl3
+	ldy #>((kLinesToClear-1) * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY)
+	ldx #0
+	txa
+.scl2
+.smcl3=*+1
+	sta $1234,x
+	inx
+	bne .scl2
+	inc .smcl3+1
+	dey
+	bne .scl2
+
+.notPage
+	rts
+
+
 .convertedWord !fill 32
 .convertedWordEnd
 .convertedWordLength !by 0
 .calculatedWordLength !by 0
 .tempXPosCalc !by 0
+.previousChar !by 0
 
 
 CharacterOrderingTab !raw "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789~`!@#$%^&*()-=_+[]*{}|;':*,./<>?"
