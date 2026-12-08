@@ -36,15 +36,15 @@ DataToMemSize = DataToMemEnd - DataToMemStart
 
 !zn
 DoDataToMem
-	ldx #0
-.cl1
 !for .i , (>DataToMemSize)+1 {
 !set .ii = .i - 1
+	ldx #0
+!set .cl1 = *
 	lda DataToMemStart + (.ii * $100),x
 	sta DataToMemStartReal + (.ii * $100),x
-}
 	dex
 	bne .cl1
+}
 	rts
 
 +MCheckNotInBASICUpwards

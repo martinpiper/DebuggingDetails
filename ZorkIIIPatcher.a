@@ -1,11 +1,3 @@
-!source "stdlib/stdlib.a"
-!source "stdlib/LongBranches.a"
-
-CartSelectBank_ProcessorPort = ProcessorPortDefault
-CartKillBank_ProcessorPort = ProcessorPortDefault
-
-
-!source "MakeCart/asm/GMod2_Macros.a"
 !to "target/ZorkIIIMainPatched.prg", cbm
 !sal
 !sl "target/ZorkIIIMainPatched.map"
@@ -15,6 +7,17 @@ CartKillBank_ProcessorPort = ProcessorPortDefault
 !ct pet
 
 !initmem $20
+
+!source "stdlib/stdlib.a"
+!source "stdlib/LongBranches.a"
+
+CartSelectBank_ProcessorPort = ProcessorPortDefault
+CartKillBank_ProcessorPort = ProcessorPortDefault
+!source "MakeCart/asm/GMod2_Macros.a"
+
+BitmapColours = $dc00
+BitmapPixels = $e000
+
 
 * = SCREENRAM
 !scr "zork iii cart patches by martin piper"
@@ -27,6 +30,30 @@ start
 	+InitKERNALIOSlowFull_AXY
 	; Since the above clears ZPExTapeIOBuffer we copy the hook code after
 	+MCopyMemoryPageStartEndDest .hookCodeStart , .hookCodeEnd , ZPExTapeIOBuffer
+	
+	; Intercept CHROUT while preserving what was there before
+	+MAddr16ToAddr16_A CHROUTVector , BackupCHROUT
+	+MWordValueToAddress_A MyCHROUT , CHROUTVector
+
+	sei
+	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
+	jsr ClearBitmapScreen
+	+MByteValueToAddress_A ProcessorPortDefault , ZPProcessorPort
+	cli
+
+	
+	; Initialise the font character lookup table
+	ldx #0
+.it1
+	lda CharacterOrderingTab,x
+	tay
+	txa
+	sta CharacterReverseOrderingTab,y
+	inx
+	cpx #CharacterCount
+	bne .it1
+
+	
 	jmp $c00
 
 .hookCodeStart
@@ -79,4 +106,144 @@ LoadSector
 ; Hook the load sector
 * = $22ef
 	jmp LoadSector
+
+; Reduce the virtual memory size to give out code extra spacd
+* = $1f2d
+	!by $af
 !enablesegmentcheck
+
+
+* = $b000
+!align 255,0
+FontData = *
+FontTable = FontData + 1
+!bin "HelpViewer/TimesNewRoman10.cft"
+
+; Variables in zeropage carefully chosen to avoid conflicts with the game code
+letterDrawToAddr		= $26
+letterDrawToWorkAddr	!word 0
+letterDrawToWork2Addr	= $28
+
+drawingXPosLo !by 0
+drawingXPosHi !by 0
+drawingYPos !by 0
+
+fontTableAddr = ZPUnused0
+fontDataAddr = ZPUnused2
+
+!source "HelpViewer/BitmapFont.a"
+
+MyCHROUT
+	sta .smBackupChar
+	stx .smX
+	sty .smY
+	lda ZPCurrentOutputDevice
+	cmp #3 ; Screen
+	+lbne .exitCHROUT
+	; Redirect the screen characters to the bitmap font render, under the kernal
+	sei
+	lda ZPProcessorPort
+	pha
+	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
+
+	; Build a converted whole word into a temporary buffer
+	ldx .smBackupChar
+	cpx #$0d
+	beq .renderWord
+	cpx #' '
+	beq .renderWord
+
+	lda CharacterReverseOrderingTab,x
+	bmi .skipCharacter
+	ldy .convertedWordLength
+	sta .convertedWord,y
+	iny
+	sty .convertedWordLength
+	cpy #.convertedWordEnd-.convertedWord
+	beq .renderWord
+	jmp .skipCharacter
+.renderWord
+	lda .convertedWordLength
+	beq .skipCharacter
+
+	lda #4
+	jsr FontMoveXPosRight
+
+	; Find the length of the word
+	lda #<.convertedWord
+	ldx #>.convertedWord
+	ldy .convertedWordLength
+	jsr FontWordLength
+	sta .calculatedWordLength
+	
+	; Check for word wrapping
+	clc
+	adc drawingXPosLo
+	sta .tempXPosCalc
+	lda drawingXPosHi
+	adc #0
+	beq .notHi1
+	lda .tempXPosCalc
+	cmp #<320
+	bcc .notHi1
+	jsr FontCarriageReturn
+
+	; If this wraps off the bottom of the page...
+	lda drawingYPos
+	cmp #185
+	bcc .notHi1
+
+	; Bottom of the page...
+	lda #0
+	sta drawingYPos
+
+.notHi1
+
+	jsr FontSetupFromXYPos
+
+	; Draw chars
+	ldx #0
+.dl4
+	txa
+	pha
+	lda .convertedWord,x
+	tax 
+	jsr FontDrawLetter
+	pla
+	tax
+	inx
+	cpx .convertedWordLength
+	bne .dl4
+	
+	lda .calculatedWordLength
+	jsr FontMoveXPosRight
+	+MByteValueToAddress_A 0 , .convertedWordLength
+
+.skipCharacter
+	pla
+	sta ZPProcessorPort
+	cli
+
+.exitCHROUT
+.smX = *+1
+	ldx #0
+.smY = *+1
+	ldy #0
+.smBackupChar = *+1
+	lda #0
+BackupCHROUT = *+1
+	jmp $1234
+
+.convertedWord !fill 32
+.convertedWordEnd
+.convertedWordLength !by 0
+.calculatedWordLength !by 0
+.tempXPosCalc !by 0
+
+
+CharacterOrderingTab !raw "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789~`!@#$%^&*()-=_+[]*{}|;':*,./<>?"
+CharacterCount = * - CharacterOrderingTab
+CharacterReverseOrderingTab !fill 256,-1
+
+
++MGuardAgainstIOSpaceUpwards *

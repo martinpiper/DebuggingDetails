@@ -564,3 +564,16 @@ bread target\zorkiiisector3512.bin 35 12
 bread target\zorkiiisector3513.bin 35 13
 bread target\zorkiiisector3514.bin 35 14
 bread target\zorkiiisector3515.bin 35 15
+
+
+
+
+Intercept CHROUT ($ffd2) through $0326 vector
+.C:f1ca  48          PHA
+.C:f1cb  A5 9A       LDA .ZPCurrentOutputDevice
+.C:f1cd  C9 03       CMP #$03
+.C:f1cf  D0 04       BNE $F1D5
+
+Bitmap at $e000 (under kernal)
+Support code at $d000 (under IO)
+
