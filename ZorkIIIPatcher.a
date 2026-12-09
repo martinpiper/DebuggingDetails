@@ -46,6 +46,11 @@ start
 	jsr ClearBitmapScreen
 	+MByteValueToAddress_A ProcessorPortDefault , ZPProcessorPort
 	cli
+	+MVIC2MemorySetup_ScreenBitmap_A BitmapColours , BitmapPixels
+	+MAlsoToAddress_A VIC2MemorySetup
+	+MByteValueToAddress_A VIC2ScreenControlVDefault | kVIC2ScreenControlVBits_Bitmap , VIC2ScreenControlV
+	+MByteValueToAddress_A CIA2PortASerialBusVICBank_Bank3 , CIA2PortASerialBusVICBank
+	
 
 	
 	; Initialise the font character lookup table
@@ -438,3 +443,6 @@ BackupIRQ = *+1
 	!fill VIC2ScreenCharsWidth , -1
 
 +MGuardAgainstIOSpaceUpwards *
+
+* = BitmapColours
+	!fill VIC2ScreenNumChars , (VIC2Colour_Black << 4) | VIC2Colour_White
