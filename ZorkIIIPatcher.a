@@ -117,7 +117,7 @@ LoadSector
 * = $22ef
 	jmp LoadSector
 
-; Reduce the virtual memory size to give out code extra spacd
+; Reduce the virtual memory size to give our code extra space
 * = $1f2d
 	!by $af
 	
