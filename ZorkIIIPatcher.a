@@ -361,7 +361,18 @@ CharacterReverseOrderingTab !fill 256,-1
 EnablePrompt !by 0
 MyIRQ
 	lda EnablePrompt
-	+lbeq ExitIRQ
+	bne .doUpdate
+	
+	; Invalidate the cache if the prompt is disabled
+	ldx #0
+	lda #-1
+.l3
+	sta .backupLine,x
+	dex
+	bpl .l3
+	
+	jmp ExitIRQ
+.doUpdate
 
 	; Regularly update the screen chars to the bitmap for the bottom line
 	
@@ -381,6 +392,11 @@ MyIRQ
 	ldx #0
 .l1
 	lda SCREENRAM + ((VIC2ScreenCharsHeight-1) * VIC2ScreenCharsWidth),x
+	; Test for changed character
+	cmp .backupLine,x
+	beq .same1
+	sta .backupLine,x
+
 	; Multiplay by 8 for the char data lookup
 	sta ZPUnused0
 	+MByteValueToAddress_A 0 , ZPUnused1
@@ -398,6 +414,7 @@ MyIRQ
 	dey
 	bpl .l2
 	
+.same1
 	; Next character...
 	+MAddU8ToAddr16 8 , ZPUnused2 , ZPUnused3
 	inx
@@ -417,5 +434,7 @@ ExitIRQ
 BackupIRQ = *+1
 	jmp $1234
 
+.backupLine
+	!fill VIC2ScreenCharsWidth , -1
 
 +MGuardAgainstIOSpaceUpwards *
