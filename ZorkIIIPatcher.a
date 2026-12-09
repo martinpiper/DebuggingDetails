@@ -31,12 +31,17 @@ start
 	+InitKERNALIOSlowFull_AXY
 	; Since the above clears ZPExTapeIOBuffer we copy the hook code after
 	+MCopyMemoryPageStartEndDest .hookCodeStart , .hookCodeEnd , ZPExTapeIOBuffer
+
+	sei
 	
 	; Intercept CHROUT while preserving what was there before
 	+MAddr16ToAddr16_A CHROUTVector , BackupCHROUT
 	+MWordValueToAddress_A MyCHROUT , CHROUTVector
 
-	sei
+	; Intercept IRQ while preserving what was there before
+	+MAddr16ToAddr16_A IRQServiceRoutineLo , BackupIRQ
+	+MWordValueToAddress_A MyIRQ , IRQServiceRoutineLo
+
 	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
 	jsr ClearBitmapScreen
 	+MByteValueToAddress_A ProcessorPortDefault , ZPProcessorPort
@@ -57,12 +62,12 @@ start
 	
 	jmp $c00
 
+
 .hookCodeStart
 !pseudopc ZPExTapeIOBuffer {
 LoadSector
 	jsr $231b	; Still call the replaced routine to calculate the disk sector, we might need it later on
-	lda ZPProcessorPort
-	pha
+	+MPushAddr8_A ZPProcessorPort
 	; Calculate the cartridge bank
 	lda $69
 	sta .sectorHiTemp
@@ -90,8 +95,7 @@ LoadSector
 	bne .cl1
 	
 	+MACRO_CartKillBankWithBankSelect
-	pla
-	sta ZPProcessorPort
+	+MPopAddr8_A ZPProcessorPort
 	clc	; No error return
 	rts
 .sectorHiTemp
@@ -144,14 +148,14 @@ MyCHROUT
 	+lbne .exitCHROUT
 	; Redirect the screen characters to the bitmap font render, under the kernal
 	sei
-	lda ZPProcessorPort
-	pha
+	+MPushAddr8_A ZPProcessorPort
 	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
 
 	; Normalise > to CR
 	lda .thisChar
 	cmp #'>'
 	bne .not1
+	+MByteValueToAddress_A 1 , EnablePrompt
 	+MByteValueToAddress_A 0 , .ignoreOutput
 	+MByteValueToAddress_A $0d , .thisChar
 .not1
@@ -213,6 +217,8 @@ MyCHROUT
 
 	lda .convertedWordLength
 	beq .skipCharacter
+
+	+MByteValueToAddress_A 0 , EnablePrompt
 	
 	lda #4
 	jsr FontMoveXPosRight
@@ -266,8 +272,7 @@ MyCHROUT
 	+MByteValueToAddress_A 0 , .convertedWordLength
 
 .skipCharacter
-	pla
-	sta ZPProcessorPort
+	+MPopAddr8_A ZPProcessorPort
 	cli
 
 	; And update the previous char
@@ -351,6 +356,66 @@ CheckForBottomOfPage
 CharacterOrderingTab !raw "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789~`!@#$%^&*()-=_+[]*{}|;':*,./<>?"
 CharacterCount = * - CharacterOrderingTab
 CharacterReverseOrderingTab !fill 256,-1
+
+!zn
+EnablePrompt !by 0
+MyIRQ
+	lda EnablePrompt
+	+lbeq ExitIRQ
+
+	; Regularly update the screen chars to the bitmap for the bottom line
+	
+	; Save memory state, enable the CHARROM
+	+MPushAddr8_A ZPProcessorPort
+	+MByteValueToAddress_A ProcessorPortCharROMBASICKERNAL , ZPProcessorPort
+
+	; Backup zeropage
+	+MPushAddr8_A ZPUnused0
+	+MPushAddr8_A ZPUnused1
+	+MPushAddr8_A ZPUnused2
+	+MPushAddr8_A ZPUnused3
+	
+	; Update the bitmap with the screen chars
+	+MWordValueToAddress_A BitmapPixels + ((VIC2ScreenCharsHeight-1) * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY) , ZPUnused2
+
+	ldx #0
+.l1
+	lda SCREENRAM + ((VIC2ScreenCharsHeight-1) * VIC2ScreenCharsWidth),x
+	; Multiplay by 8 for the char data lookup
+	sta ZPUnused0
+	+MByteValueToAddress_A 0 , ZPUnused1
+	+MLSL16_A ZPUnused0 , ZPUnused1
+	+MLSL16_A ZPUnused0 , ZPUnused1
+	+MLSL16_A ZPUnused0 , ZPUnused1
+	lda ZPUnused1
+	ora #>CHARROM + VIC2MemorySetup_CharsSize
+	sta ZPUnused1
+	; Copy char data
+	ldy #7
+.l2
+	lda (ZPUnused0),y
+	sta (ZPUnused2),y
+	dey
+	bpl .l2
+	
+	; Next character...
+	+MAddU8ToAddr16 8 , ZPUnused2 , ZPUnused3
+	inx
+	cpx #VIC2ScreenCharsWidth
+	bne .l1
+	
+	; Restore zeropage
+	+MPopAddr8_A ZPUnused3
+	+MPopAddr8_A ZPUnused2
+	+MPopAddr8_A ZPUnused1
+	+MPopAddr8_A ZPUnused0
+
+	; Restore memory state
+	+MPopAddr8_A ZPProcessorPort
+
+ExitIRQ
+BackupIRQ = *+1
+	jmp $1234
 
 
 +MGuardAgainstIOSpaceUpwards *
