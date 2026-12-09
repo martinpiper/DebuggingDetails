@@ -120,6 +120,11 @@ LoadSector
 ; Reduce the virtual memory size to give out code extra spacd
 * = $1f2d
 	!by $af
+	
+;; Disable the "[MORE]" key wait
+;* = $2018
+;	rts
+
 !enablesegmentcheck
 
 
@@ -209,7 +214,7 @@ MyCHROUT
 	beq .renderWord
 
 	lda CharacterReverseOrderingTab,x
-	bmi .skipCharacter
+	+lbmi .skipCharacter
 	ldy .convertedWordLength
 	sta .convertedWord,y
 	iny
@@ -222,8 +227,20 @@ MyCHROUT
 
 	lda .convertedWordLength
 	beq .skipCharacter
-
+	
 	+MByteValueToAddress_A 0 , EnablePrompt
+	
+	; If there was any prompt text displayed then clear the last line before updating the bitmap
+	lda AnyPromptDisplayed
+	beq .noClearLastLine
+	+MByteValueToAddress_A 0 , AnyPromptDisplayed
+	tay
+.cll1
+	sta BitmapPixels + ((VIC2ScreenCharsHeight-1) * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY) , y
+	dey
+	bne .cll1
+.noClearLastLine
+
 	
 	lda #4
 	jsr FontMoveXPosRight
@@ -401,7 +418,7 @@ MyIRQ
 	cmp .backupLine,x
 	beq .same1
 	sta .backupLine,x
-
+	
 	; Multiplay by 8 for the char data lookup
 	sta ZPUnused0
 	+MByteValueToAddress_A 0 , ZPUnused1
@@ -413,6 +430,7 @@ MyIRQ
 	sta ZPUnused1
 	; Copy char data
 	ldy #7
+	sty AnyPromptDisplayed
 .l2
 	lda (ZPUnused0),y
 	sta (ZPUnused2),y
@@ -441,6 +459,7 @@ BackupIRQ = *+1
 
 .backupLine
 	!fill VIC2ScreenCharsWidth , -1
+AnyPromptDisplayed !by 0
 
 +MGuardAgainstIOSpaceUpwards *
 
