@@ -36,15 +36,22 @@ DataToMemSize = DataToMemEnd - DataToMemStart
 
 !zn
 DoDataToMem
-!for .i , (>DataToMemSize)+1 {
-!set .ii = .i - 1
-	ldx #0
-!set .cl1 = *
-	lda DataToMemStart + (.ii * $100),x
-	sta DataToMemStartReal + (.ii * $100),x
+	+MWordValueToAddress_A DataToMemStart , ZPUnused0
+	+MWordValueToAddress_A DataToMemStartReal , ZPUnused2
+
+	ldx #>kSize_8K
+	ldy #0
+.cl1
+	; This code is in ROM so we must use indirect addressing
+	lda (ZPUnused0),y
+	sta (ZPUnused2),y
+	iny
+	bne .cl1
+	inc ZPUnused1
+	inc ZPUnused3
 	dex
 	bne .cl1
-}
+
 	rts
 
 +MCheckNotInBASICUpwards

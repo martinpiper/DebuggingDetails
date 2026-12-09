@@ -46,12 +46,12 @@ start
 	jsr ClearBitmapScreen
 	+MByteValueToAddress_A ProcessorPortDefault , ZPProcessorPort
 	cli
+	
+	; Display the bitmap
 	+MVIC2MemorySetup_ScreenBitmap_A BitmapColours , BitmapPixels
 	+MAlsoToAddress_A VIC2MemorySetup
 	+MByteValueToAddress_A VIC2ScreenControlVDefault | kVIC2ScreenControlVBits_Bitmap , VIC2ScreenControlV
 	+MByteValueToAddress_A CIA2PortASerialBusVICBank_Bank3 , CIA2PortASerialBusVICBank
-	
-
 	
 	; Initialise the font character lookup table
 	ldx #0
@@ -200,6 +200,13 @@ MyCHROUT
 
 .isCloseSquareSoProceed
 	+MByteValueToAddress_A 0 , .ignoreOutput
+
+	+MByteValueToAddress_A ProcessorPortAllRAMWithIO , ZPProcessorPort
+	; Initialise the keyboard prompt sprite...
+	+MSetSpriteXYCol_A 0 , VIC2SpriteXBorderRight - VIC2SpriteSizeX , VIC2SpriteYBorderBottom - VIC2SpriteSizeY , VIC2Multicolour_Red
+	+MByteValueToAddress_A %1 , VIC2SpriteEnable
+	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
+
 	jmp .skipCharacter
 
 .notCR
@@ -229,6 +236,12 @@ MyCHROUT
 	beq .skipCharacter
 	
 	+MByteValueToAddress_A 0 , EnablePrompt
+	
+	; Disable any keyboard prompt sprite
+	+MByteValueToAddress_A ProcessorPortAllRAMWithIO , ZPProcessorPort
+	+MByteValueToAddress_A 0 , VIC2SpriteEnable
+	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
+
 	
 	; If there was any prompt text displayed then clear the last line before updating the bitmap
 	lda AnyPromptDisplayed
@@ -463,5 +476,32 @@ AnyPromptDisplayed !by 0
 
 +MGuardAgainstIOSpaceUpwards *
 
+* = $d000
+KeySprite
++SpriteLine %........................
++SpriteLine %........................
++SpriteLine %........................
++SpriteLine %........................
++SpriteLine %........................
++SpriteLine %........................
++SpriteLine %........................
++SpriteLine %..###...##...##.##..##..
++SpriteLine %.##.##..###..##.##..##..
++SpriteLine %##...##.##.#.##..####...
++SpriteLine %#######.##..###...##....
++SpriteLine %##...##.##...##...##....
++SpriteLine %##...##.##...##...##....
++SpriteLine %........................
++SpriteLine %........................
++SpriteLine %##..##..######.##..##...
++SpriteLine %##.##...##.....##..##...
++SpriteLine %####....####....####....
++SpriteLine %####....####.....##.....
++SpriteLine %##..##..##.......##.....
++SpriteLine %##...##.######...##.....
+
 * = BitmapColours
 	!fill VIC2ScreenNumChars , (VIC2Colour_Black << 4) | VIC2Colour_White
+
+* = BitmapColours + SPRITEFRAMESCROFF
+	!by <(KeySprite / VIC2MemorySetup_SpriteSize)
