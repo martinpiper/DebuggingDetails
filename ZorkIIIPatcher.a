@@ -17,6 +17,7 @@ CartKillBank_ProcessorPort = ProcessorPortDefault
 
 BitmapColours = $dc00
 BitmapPixels = $e000
+FontLineHeight = 11
 
 
 * = SCREENRAM
@@ -117,7 +118,7 @@ LoadSector
 !align 255,0
 FontData = *
 FontTable = FontData + 1
-!bin "HelpViewer/TimesNewRoman10.cft"
+!bin "HelpViewer/TimesNewRoman8.cft"
 
 ; Variables in zeropage carefully chosen to avoid conflicts with the game code
 letterDrawToAddr		= $8b
@@ -289,7 +290,7 @@ kLinesToClear = VIC2ScreenCharsHeight - kLinesToScroll
 CheckForBottomOfPage
 	; If this wraps off the bottom of the page...
 	lda drawingYPos
-	cmp #185
+	cmp #200-FontLineHeight
 	bcc .notPage
 	
 	; Adjust the render position
