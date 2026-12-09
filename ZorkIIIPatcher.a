@@ -135,6 +135,7 @@ fontDataAddr = ZPUnused2
 
 MyCHROUT
 	sta .smBackupChar
+	sta .thisChar
 	stx .smX
 	sty .smY
 	lda ZPCurrentOutputDevice
@@ -146,9 +147,21 @@ MyCHROUT
 	pha
 	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
 
-	lda .smBackupChar
+	; Normalise > to CR
+	lda .thisChar
 	cmp #'>'
-	beq .doCRNow
+	bne .not1
+	+MByteValueToAddress_A 0 , .ignoreOutput
+	+MByteValueToAddress_A $0d , .thisChar
+.not1
+
+	lda .thisChar
+	cmp #$13
+	beq .isHomeSoIgnore
+	cmp #']'
+	beq .isCloseSquareSoProceed
+	ldx .ignoreOutput
+	+lbne .skipCharacter
 	cmp #$0d
 	bne .notCR
 	lda .previousChar
@@ -156,12 +169,22 @@ MyCHROUT
 	bne .notCR
 
 .doCRNow
+	+MByteValueToAddress_A 0 , .ignoreOutput
+
 	; Ignore any CR until we have output something...
 	lda .anyCharOutput
 	beq .notCR
 
 	jsr FontCarriageReturn
 	jsr CheckForBottomOfPage
+	jmp .skipCharacter
+
+.isHomeSoIgnore
+	+MByteValueToAddress_A 1 , .ignoreOutput
+	jmp .skipCharacter
+
+.isCloseSquareSoProceed
+	+MByteValueToAddress_A 0 , .ignoreOutput
 	jmp .skipCharacter
 
 .notCR
@@ -185,6 +208,8 @@ MyCHROUT
 	beq .renderWord
 	jmp .skipCharacter
 .renderWord
+	+MByteValueToAddress_A 0 , .ignoreOutput
+
 	lda .convertedWordLength
 	beq .skipCharacter
 	
@@ -259,7 +284,7 @@ MyCHROUT
 BackupCHROUT = *+1
 	jmp $1234
 
-kLinesToScroll = 12
+kLinesToScroll = 3
 kLinesToClear = VIC2ScreenCharsHeight - kLinesToScroll
 CheckForBottomOfPage
 	; If this wraps off the bottom of the page...
@@ -267,11 +292,12 @@ CheckForBottomOfPage
 	cmp #185
 	bcc .notPage
 	
+	; Adjust the render position
 	sec
 	sbc #kLinesToScroll * VIC2CharsHiresPixelsY
 	sta drawingYPos
-;	+MByteValueToAddress_A kLinesToScroll * VIC2CharsHiresPixelsY , drawingYPos
 
+	; Scroll the bitmap
 	+MWordValueToAddress_A BitmapPixels + (kLinesToScroll * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY) , .smcl1
 	+MWordValueToAddress_A BitmapPixels , .smcl2
 
@@ -290,8 +316,8 @@ CheckForBottomOfPage
 	bpl .scl1
 
 	; And clear the bottom of the display
-	+MWordValueToAddress_A BitmapPixels + ((kLinesToScroll+1) * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY) , .smcl3
-	ldy #>((kLinesToClear-1) * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY)
+	+MWordValueToAddress_A BitmapPixels + (kLinesToClear * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY) , .smcl3
+	ldy #>(kLinesToScroll * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY)
 	ldx #0
 	txa
 .scl2
@@ -300,8 +326,10 @@ CheckForBottomOfPage
 	inx
 	bne .scl2
 	inc .smcl3+1
+	; Safety check, don't clear into zeropage
+	beq .notPage
 	dey
-	bne .scl2
+	bpl .scl2
 
 .notPage
 	rts
@@ -312,8 +340,10 @@ CheckForBottomOfPage
 .convertedWordLength !by 0
 .calculatedWordLength !by 0
 .tempXPosCalc !by 0
+.thisChar !by 0
 .previousChar !by 0
 .anyCharOutput !by 0
+.ignoreOutput !by 0
 
 
 
