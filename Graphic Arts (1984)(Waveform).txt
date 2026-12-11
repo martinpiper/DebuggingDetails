@@ -1,0 +1,1 @@
+c:\work\C1541-Tweaks\c1541\Release\c1541.exe "C:\Users\marti\Downloads\Graphic Arts (1984)(Waveform) (1).d64" -recover C:\Temp\d64recover\file%d_%d.prg

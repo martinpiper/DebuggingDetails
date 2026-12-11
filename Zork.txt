@@ -577,3 +577,11 @@ Intercept CHROUT ($ffd2) through $0326 vector
 Bitmap at $e000 (under kernal)
 Support code at $d000 (under IO)
 
+
+
+Zork III source code
+https://github.com/historicalsource/zork3
+
+
+$4911 seems to be the location
+Endless stair: https://github.com/historicalsource/zork3/blob/3ec9ed412b5f3cafe65d83c727d07db1fe4a86a8/shadow.zil#L475
