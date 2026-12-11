@@ -161,6 +161,55 @@ MyCHROUT
 	+MPushAddr8_A ZPProcessorPort
 	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
 
+	; Check for CR after a command
+	lda EnablePrompt
+	beq .notCRWithCommand
+	lda .thisChar
+	cmp #$0d
+	bne .notCRWithCommand
+	lda .previousChar
+	cmp #'>'
+	bne .notCRWithCommand
+	
+	; Clear any cursor...
+	ldx #0
+.ccl1
+	lda BitmapPixels + ((VIC2ScreenCharsHeight-1) * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY),x
+	cmp #$ff
+	bne .ccl2
+	lda #0
+	sta BitmapPixels + ((VIC2ScreenCharsHeight-1) * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY),x
+.ccl2
+	inx
+	bne .ccl1
+
+
+	; Force output some lines, to scroll the currently displayed command
+	+MByteValueToAddress_A $0d , .thisChar
+	jsr HandleSingleCharOutput
+	jsr HandleSingleCharOutput
+	jsr HandleSingleCharOutput
+	
+	lda .smBackupChar
+	sta .thisChar
+.notCRWithCommand
+
+	jsr HandleSingleCharOutput
+
+	+MPopAddr8_A ZPProcessorPort
+	cli
+
+.exitCHROUT
+.smX = *+1
+	ldx #0
+.smY = *+1
+	ldy #0
+.smBackupChar = *+1
+	lda #0
+BackupCHROUT = *+1
+	jmp $1234
+
+HandleSingleCharOutput
 	; Normalise > to CR
 	lda .thisChar
 	cmp #'>'
@@ -307,23 +356,12 @@ MyCHROUT
 	+MByteValueToAddress_A 0 , .convertedWordLength
 
 .skipCharacter
-	+MPopAddr8_A ZPProcessorPort
-	cli
-
 	; And update the previous char
 	lda .smBackupChar
 	sta .previousChar
 
+	rts
 
-.exitCHROUT
-.smX = *+1
-	ldx #0
-.smY = *+1
-	ldy #0
-.smBackupChar = *+1
-	lda #0
-BackupCHROUT = *+1
-	jmp $1234
 
 kLinesToScroll = 3
 kLinesToClear = VIC2ScreenCharsHeight - kLinesToScroll
@@ -334,9 +372,12 @@ CheckForBottomOfPage
 	bcc .notPage
 	
 	; Adjust the render position
+	lda drawingYPos
 	sec
 	sbc #kLinesToScroll * VIC2CharsHiresPixelsY
 	sta drawingYPos
+
+ForceScrollScreen
 
 	; Scroll the bitmap
 	+MWordValueToAddress_A BitmapPixels + (kLinesToScroll * VIC2ScreenCharsWidth * VIC2CharsHiresPixelsY) , .smcl1
@@ -432,7 +473,7 @@ MyIRQ
 	beq .same1
 	sta .backupLine,x
 	
-	; Multiplay by 8 for the char data lookup
+	; Multiply by 8 for the char data lookup
 	sta ZPUnused0
 	+MByteValueToAddress_A 0 , ZPUnused1
 	+MLSL16_A ZPUnused0 , ZPUnused1
