@@ -585,3 +585,23 @@ https://github.com/historicalsource/zork3
 
 $4911 seems to be the location
 Endless stair: https://github.com/historicalsource/zork3/blob/3ec9ed412b5f3cafe65d83c727d07db1fe4a86a8/shadow.zil#L475
+
+> 4911 9
+	Water Slide
+> 4911 12
+	Room 8
+> 4911 2b
+	Scenic Vista
+> 4911 30
+	On the Lake
+> 4911 40
+	Endless Stair
+> 4911 44
+	Flathead Ocean
+
+Then "look" in the game. See ZorkIIILocations.txt starting from location 01
+
+
+Manual https://infodoc.plover.net/manuals/zork3.pdf
+script command sends output to printer#4
+

@@ -1,0 +1,565 @@
+Here begins a transcript of interaction
+with ZORK III.
+ZORK is a trademark of Infocom, Inc.
+Copyright (c) 1982 Infocom, Inc. All
+rights reserved.
+
+
+>L
+There is no ocean here.
+
+>L
+
+>L
+
+The vial contains:
+  A heavy but invisible liquid
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+Water Slide
+
+You are near the northern end of this
+segment of the aqueduct system. To the
+south and slightly uphill, the bulk of
+the aqueduct looms ominously, towering
+above a gorge. To the north, the water
+channel drops precipitously and enters
+a rocky hole. The damp moss and lichen
+would certainly make that a one-way
+trip.
+
+>L
+High Arch
+
+You are now on one of the tallest
+arches of the aqueduct, hundreds of
+feet above a rocky chasm. The immensity
+of the aqueduct project is apparent
+from here. Stone supports rise from the
+rock floor to form massive arches,
+which traverse the region from north to
+south. The water-carrying channel here
+is wide and deep. To the west and far
+below, you can make out a balcony which
+must command a wide view of the
+aqueduct.
+
+>L
+Aqueduct
+
+You are in a wide stone channel, part
+of the water supply system for the
+Great Underground Empire. The source of
+water was a waterfall to the south,
+which has long since dried up. Water
+flowed along the aqueduct to the north.
+This region is lit from above, although
+the source of light is not apparent.
+
+>L
+Key Room
+
+You are between some rock and a dark
+place, The room is lit dimly from
+above, revealing a lone, dark path
+sloping down to the west.
+To one side of the room is a large
+manhole cover.
+There is a strange key here. (outside
+the Endless Stair)
+
+>L
+Dark Place
+
+
+>L
+Dark Place
+
+
+>L
+Southern Shore
+
+You are on the south shore of the lake.
+Rock formations prevent movement to the
+west and thickening swamp to the east
+makes the going all but impossible. To
+the south, where the beach meets a rock
+formation, you can make out a dark
+passage sloping steeply upward into the
+rock.
+
+>L
+Sacrificial Altar
+
+
+>L
+
+
+>L
+Room 8
+
+This is a small chamber carved out of
+the rock at the end of a short crawl.
+On the wall is crudely chiseled the
+number "8". The only apparent exit, to
+the east, seems to be a blur and a
+loud, whirring sound resounds through
+the rock.
+There is a Frobozz Magic Grue Repellent
+here. (outside the Endless Stair)
+
+>L
+Machine Room
+
+
+>L
+Drafty Room
+
+
+>L
+Dead End
+
+You have come to a dead end in the
+mine.
+There is a small pile of coal here.
+
+>L
+Ladder Bottom
+
+This is a rather wide room. On one side
+is the bottom of a narrow wooden
+ladder. To the west and the south are
+passages leaving the room.
+
+>L
+
+
+>L
+Ladder Top
+
+This is a very small room. In the
+corner is a rickety wooden ladder,
+leading downward. It might be safe to
+descend. There is also a staircase
+leading upward.
+
+>L
+Timber Room
+
+This is a long and narrow passage,
+which is cluttered with broken timbers.
+A wide passage comes from the east and
+turns at the west end of the room into
+a very narrow passageway. From the west
+comes a strong draft.
+There is a broken timber here. (outside
+the Endless Stair)
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+A piece of bread is on the ground here.
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+Scenic Vista
+
+You are in a small chamber carved in
+the rock, with the sole exit to the
+north. Mounted on one wall is a table
+labelled "Scenic Vista," whose
+featureless surface is angled toward
+you. One might believe that the table
+was used to indicate points of interest
+in the view from this spot, like those
+found in many parks. On the other hand,
+your surroundings are far from spacious
+and by no stretch of the imagination
+could this spot be considered scenic.
+An indicator above the table reads
+"IV".
+There is a torch here. (outside the
+Endless Stair)
+
+>L
+
+
+>L
+Western Shore
+
+You are on the western shore of the
+lake. The ground here is quite hard,
+but a few sickly reeds manage to grow
+near the water's edge. The only path
+leads into the rock to the south.
+
+>L
+Underwater
+
+You are below the surface of the lake.
+It turns out that the lake is quite
+shallow and the bottom is only a few
+feet below you. Considering the frigid
+temperature of the water, you should
+probably not plan an extended stay. 
+The lake bottom is sandy and a few
+hearty plants and algae live there.
+
+>L
+
+There is no fish visible now.
+
+>L
+On the Lake
+
+You are floating on the surface of the
+lake. The water is ice cold and your
+ability to survive here for long is
+very questionable. A swim north puts
+you at your starting point. Conditions
+to the east are poor where the lake
+turns into swamp. The west and south
+shores are suitable for walking,
+however.
+
+>L
+
+
+>L
+Aqueduct View
+
+This is a small balcony carved into a
+near-vertical cliff. To the east,
+stretching from north to south, stands
+a monumental aqueduct supported by
+mighty stone pillars, some of which are
+starting to crumble from age. You feel
+a sense of loss and sadness as you
+ponder this once-proud structure and
+the failure of the Empire which created
+this and other engineering marvels.
+Some stone steps lead up to the
+northwest.
+
+>L
+
+
+>L
+Lake Shore
+
+You are in a wide cavern on the north
+shore of a small lake. Some polished
+stone steps lead to the southeast and a
+sheer rock face prevents any movement
+around the lake to the southwest. The
+cavern is dimly lit from above.
+
+>L
+Foggy Room
+
+You are in a dank passage filled with a
+wispy fog. A spooky passageway leads
+north and a wider path heads off to the
+south. To the west, the path leaves the
+rock and enters an eerie, shadowy land.
+
+>L
+
+
+>L
+Cliff Ledge
+
+This is a rock-strewn ledge near the
+base of a tall cliff. The bottom of the
+cliff is another fifteen feet below.
+You have little hope of climbing up the
+cliff face, but you might be able to
+scramble down from here (though it's
+doubtful you could return).
+A long piece of rope is dangling down
+from the top of the cliff and is within
+your reach.
+There is a chest here. (outside the
+Endless Stair)
+
+>L
+
+The cliff is above you!
+
+>L
+
+You can't see any man here.
+
+>L
+Cliff
+
+This is a remarkable spot in the
+dungeon. Perhaps two hundred feet above
+you is a gaping hole in the earth's
+surface through which pours bright
+sunshine! A few seedlings from the
+world above, nurtured by the sunlight
+and occasional rains, have grown into
+giant trees, making this a virtual
+oasis in the desert of the Underground
+Empire. To the west is a sheer
+precipice, dropping nearly fifty feet
+to jagged rocks below. The way south is
+barred by a forbidding stone wall,
+crumbling from age. There is a jagged
+opening in the wall to the southwest,
+through which leaks a fine mist. The
+land to the east looks lifeless and
+barren.
+A rope is tied to one of the large
+trees here and is dangling over the
+side of the cliff, reaching down to the
+shelf below.
+A piece of bread is on the ground here.
+(outside the Endless Stair)
+
+>L
+
+
+>L
+Cliff Base
+
+You are at the base of a steep cliff.
+Directly above you is a wide ledge and
+far above that some natural sunlight
+can be seen. To the northeast is a
+steeply climbing path and the ground
+becomes sandy toward the south.
+
+>L
+Hairpin Loop
+
+You are at a sharp turn on a narrow and
+steeply sloping path, strewn with
+boulders of various sizes. The path
+climbs sharply toward a desolate plain
+to the southeast. Southwest of here the
+path winds down to the base of a cliff.
+
+>L
+Barren Area
+
+You are west of the junction, where the
+rock-bound passage widens out into a
+large, flat area. Although the land
+here is barren, you can see vegetation
+to the west. South of here is a mighty
+wall of stone, ancient and crumbling. 
+To the southwest the wall has decayed
+enough to form an opening, through
+which seeps a thin mist. A trail dips
+sharply into rocky terrain to the
+northwest.
+
+>L
+Junction
+
+You are at the junction of a
+north-south passage and an east-west
+passage. To the north, you can make out
+the bottom of a stairway. The ways to
+the east and south are relatively
+cramped, but a wider trail leads to the
+west.
+Standing before you is a great rock.
+Imbedded within it is an Elvish sword.
+
+>L
+Endless Stair
+
+You are at the bottom of a seemingly
+endless stair, winding its way upward
+beyond your vision. An eerie light,
+coming from all around you, casts
+strange shadows on the walls. To the
+south is a dark and winding trail.
+Your old friend, the brass lantern, is
+at your feet.
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+Flathead Ocean
+
+You are at the shore of an amazing
+underground sea, the topic of many a
+legend among adventurers. Few were
+known to have arrived at this spot, and
+fewer to return. There is a heavy surf
+and a breeze is blowing on-shore. The
+land rises steeply to the east and
+quicksand prevents movement to the
+south. A thick mist covers the ocean
+and extends over the hills to the east.
+ A path heads north along the beach.
+
+>L
+Land of Shadow
+
+You are standing atop a steep cliff,
+looking west over a vast ocean. Far
+below, the surf pounds at a sandy
+beach. To the south and east are
+rolling hills filled with eerie
+shadows. A path cut into the face of
+the cliff descends toward the beach. To
+the north is a tall stone wall, which
+ends at the cliff edge. It was
+obviously built long ago, and directly
+north is a spot where you could climb
+over the rubble of the decaying wall.
+
+>L
+Land of Shadow
+
+You are in a land of dark shadows and
+shallow hills, which stretch out in all
+directions. To the west, the land dips
+sharply.
+
+>L
+Land of Shadow
+
+You are near the southern end of the
+land of shadow. The ground here is soft
+and spongy, and it becomes quicksand to
+the south. North and east of here are
+gentle, rolling hills. A gentle sea
+breeze wafts over a steeply sloping
+path to the west.
+
+>L
+Land of Shadow
+
+You are at the southern end of a
+shadowy land. The ground here is quite
+soft, and the area is surrounded by
+quicksand on most sides. North of here
+is a terrain of shallow hills.
+
+>L
+Land of Shadow
+
+You are in an ominously dark land of
+rolling hills. The ground becomes
+softer to the south.
+
+>L
+Land of Shadow
+
+You are in a dark and shadowy land. All
+around you are gentle hills and eerie
+shadows. Far above, shrouded in mist,
+you can barely make out the ceiling of
+the enormous cavern that spans this
+entire land.
+
+>L
+
+
+>L
+Land of Shadow
+
+You are in a shadowy land of low,
+rolling hills stretching out to the
+west and south. The land is bordered to
+the north by a massive stone wall.
+Ancient and weathered, the wall has
+crumbled enough at one point to permit
+passage.
+
+>L
+Land of Shadow
+
+You are at the eastern end of a dark,
+featureless landscape of shallow hills.
+Paths to the east and southeast
+re-enter the rock.
+
+>L
+Creepy Crawl
+
+You are in a dark and quite creepy
+crawlway with passages leaving to the
+north, east, south, and southwest.
+
+>L
+
+
+>L
+
+
+>
