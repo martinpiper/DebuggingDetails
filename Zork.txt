@@ -586,6 +586,8 @@ https://github.com/historicalsource/zork3
 $4911 seems to be the location
 Endless stair: https://github.com/historicalsource/zork3/blob/3ec9ed412b5f3cafe65d83c727d07db1fe4a86a8/shadow.zil#L475
 
+> 4911 40 is the default start location
+
 > 4911 9
 	Water Slide
 > 4911 12
