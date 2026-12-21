@@ -10,6 +10,7 @@
 
 !source "stdlib/stdlib.a"
 !source "stdlib/LongBranches.a"
+!source "target/_f_index1.a"
 
 CartSelectBank_ProcessorPort = ProcessorPortDefault
 CartKillBank_ProcessorPort = ProcessorPortDefault
@@ -82,9 +83,9 @@ LoadSector
 	ror .sectorHiTemp
 	ror
 }
-	; Offset bank because the first bank is the boot code
+	; Offset bank to the first disk sector
 	clc
-	adc #1
+	adc #CartFile1_Bank_zorkiiisector0400_bin
 	+MACRO_CartSelectBank_8K_NoSEI_A
 	; Get the offset within the bank
 	lda $68

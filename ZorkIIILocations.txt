@@ -31,7 +31,7 @@ The vial contains:
 
 
 >L
-Water Slide
+09 Water Slide
 
 You are near the northern end of this
 segment of the aqueduct system. To the
@@ -44,7 +44,7 @@ would certainly make that a one-way
 trip.
 
 >L
-High Arch
+0a High Arch
 
 You are now on one of the tallest
 arches of the aqueduct, hundreds of
@@ -403,7 +403,7 @@ to the southeast. Southwest of here the
 path winds down to the base of a cliff.
 
 >L
-Barren Area
+3e Barren Area
 
 You are west of the junction, where the
 rock-bound passage widens out into a
@@ -418,7 +418,7 @@ sharply into rocky terrain to the
 northwest.
 
 >L
-Junction
+3f Junction
 
 You are at the junction of a
 north-south passage and an east-west
@@ -431,7 +431,7 @@ Standing before you is a great rock.
 Imbedded within it is an Elvish sword.
 
 >L
-Endless Stair
+40 Endless Stair
 
 You are at the bottom of a seemingly
 endless stair, winding its way upward
@@ -452,7 +452,7 @@ at your feet.
 
 
 >L
-Flathead Ocean
+44 Flathead Ocean
 
 You are at the shore of an amazing
 underground sea, the topic of many a
@@ -467,7 +467,7 @@ and extends over the hills to the east.
  A path heads north along the beach.
 
 >L
-Land of Shadow
+45 Land of Shadow
 
 You are standing atop a steep cliff,
 looking west over a vast ocean. Far
@@ -483,7 +483,7 @@ north is a spot where you could climb
 over the rubble of the decaying wall.
 
 >L
-Land of Shadow
+46 Land of Shadow
 
 You are in a land of dark shadows and
 shallow hills, which stretch out in all
@@ -491,7 +491,7 @@ directions. To the west, the land dips
 sharply.
 
 >L
-Land of Shadow
+47 Land of Shadow
 
 You are near the southern end of the
 land of shadow. The ground here is soft
@@ -502,7 +502,7 @@ breeze wafts over a steeply sloping
 path to the west.
 
 >L
-Land of Shadow
+48 Land of Shadow
 
 You are at the southern end of a
 shadowy land. The ground here is quite
@@ -511,14 +511,14 @@ quicksand on most sides. North of here
 is a terrain of shallow hills.
 
 >L
-Land of Shadow
+49 Land of Shadow
 
 You are in an ominously dark land of
 rolling hills. The ground becomes
 softer to the south.
 
 >L
-Land of Shadow
+4a Land of Shadow
 
 You are in a dark and shadowy land. All
 around you are gentle hills and eerie
@@ -531,7 +531,7 @@ entire land.
 
 
 >L
-Land of Shadow
+4c Land of Shadow
 
 You are in a shadowy land of low,
 rolling hills stretching out to the
@@ -542,7 +542,7 @@ crumbled enough at one point to permit
 passage.
 
 >L
-Land of Shadow
+4d Land of Shadow
 
 You are at the eastern end of a dark,
 featureless landscape of shallow hills.
@@ -550,7 +550,7 @@ Paths to the east and southeast
 re-enter the rock.
 
 >L
-Creepy Crawl
+4e Creepy Crawl
 
 You are in a dark and quite creepy
 crawlway with passages leaving to the
@@ -563,3 +563,7 @@ north, east, south, and southwest.
 
 
 >
+
+
+71 Tight Squeeze
+This is a very low and narrow passage leading east to west.

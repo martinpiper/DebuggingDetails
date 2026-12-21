@@ -39,11 +39,8 @@ s...
 $2212 seems to be an error handler, that gets triggered if loaded data isn't correct...
 
 
-
-..\c64\acme.exe -v9 -f plain --lib ..\c64\ "ZorkIIIPatcher.a"
-..\c64\bin\LZMPi.exe -pp $37 -c64mu target\ZorkIIIMainPatched.prg target\ZorkIIIMainPatched.prg $800
-..\c64\acme.exe -v9 -f plain -o target\ZorkIIICartBoot.bin --lib ..\c64\ "ZorkIIICartBoot.a"
-..\C64\bin\MakeCart.exe -i target\_f_index1.a -tg -n -a $8000 -b 0 -r target\ZorkIIICartBoot.bin -c 0 0 $2000 -w -b 1 -x0 -m target\zorkiiisector*.bin $2000 -w -o ZorkIII.crt
+cd /d c:\work\DebuggingDetails
+cls && ZorkIIIBuild.bat
 C:\Downloads\WinVICE-3.1-x86-r34062\WinVICE-3.1-x86-r34062\x64sc.exe -remotemonitor ZorkIII.crt
 
 
@@ -600,6 +597,9 @@ Endless stair: https://github.com/historicalsource/zork3/blob/3ec9ed412b5f3cafe6
 	Endless Stair
 > 4911 44
 	Flathead Ocean
+> 4911 71
+	Tight Squeeze
+
 
 Then "look" in the game. See ZorkIIILocations.txt starting from location 01
 
@@ -607,3 +607,6 @@ Then "look" in the game. See ZorkIIILocations.txt starting from location 01
 Manual https://infodoc.plover.net/manuals/zork3.pdf
 script command sends output to printer#4
 
+
+
+$028d EZPFlagShiftKeys kEZPFlagShiftKeys_Commodore
