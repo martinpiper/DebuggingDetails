@@ -451,6 +451,12 @@ MyIRQ
 	jmp ExitIRQ
 .doUpdate
 
+	lda #kEZPFlagShiftKeys_Commodore
+	bit EZPFlagShiftKeys
+	beq .notgotCommodoreKey
+	jsr .gotCommodoreKey
+.notgotCommodoreKey
+
 	; Regularly update the screen chars to the bitmap for the bottom line
 	
 	; Save memory state, enable the CHARROM
@@ -515,6 +521,52 @@ BackupIRQ = *+1
 .backupLine
 	!fill VIC2ScreenCharsWidth , -1
 AnyPromptDisplayed !by 0
+
+.gotCommodoreKey
+	inc VIC2BorderColour
+	jsr .waitForReleaseCommodore
+
+	; Display the location image
+	+MByteValueToAddress_A  VIC2ScreenControlHDefault | kVIC2ScreenControlHBits_Multicolour , VIC2ScreenControlH
+
+	jsr .waitForPressCommodore
+	jsr .waitForReleaseCommodore
+
+	+MByteValueToAddress_A  VIC2ScreenControlHDefault , VIC2ScreenControlH
+
+	+MPushAddr8_A ZPProcessorPort
+	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
+	jsr ClearBitmapScreen
+	+MPopAddr8_A ZPProcessorPort
+
+	+MByteValueToAddress_A 200-FontLineHeight , drawingYPos
+	; Inject "look<cr>" into the keyboard buffer
+	+MByteValueToAddress_A 5 , ZPKeyBufferLength
+	; 4c 4f 4f 4b 0d
+	+MByteValueToAddress_A $4c , EZPKeyBuffer
+	+MByteValueToAddress_A $4f , EZPKeyBuffer+1
+	+MByteValueToAddress_A $4f , EZPKeyBuffer+2
+	+MByteValueToAddress_A $4b , EZPKeyBuffer+3
+	+MByteValueToAddress_A $0d , EZPKeyBuffer+4
+
+	inc VIC2BorderColour
+	
+	rts
+
+.waitForReleaseCommodore
+	jsr SCNKEY
+	lda #kEZPFlagShiftKeys_Commodore
+	bit EZPFlagShiftKeys
+	bne .waitForReleaseCommodore
+	rts
+
+.waitForPressCommodore
+	jsr SCNKEY
+	lda #kEZPFlagShiftKeys_Commodore
+	bit EZPFlagShiftKeys
+	beq .waitForPressCommodore
+	rts
+
 
 +MGuardAgainstIOSpaceUpwards *
 
