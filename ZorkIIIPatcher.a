@@ -417,6 +417,10 @@ ForceScrollScreen
 .notPage
 	rts
 
+!macro MBankData .bank , .address {
+	!by .bank
+	!word .address
+}
 
 .convertedWord !fill 32
 .convertedWordEnd
@@ -433,6 +437,34 @@ ForceScrollScreen
 CharacterOrderingTab !raw "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789~`!@#$%^&*()-=_+[]*{}|;':*,./<>?"
 CharacterCount = * - CharacterOrderingTab
 CharacterReverseOrderingTab !fill 256,-1
+
+
+kLocations_size = 1 + (3*4)
+Locations
+	!by $3e
+	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_bin , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_bin
+	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_scl , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_scl
+	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_col , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_col
+	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_scr , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_scr
+
+	!by $3f
+	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_bin , CartFile1_Start_3fElvenSwordattheCaveCrossr_bin
+	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_scl , CartFile1_Start_3fElvenSwordattheCaveCrossr_scl
+	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_col , CartFile1_Start_3fElvenSwordattheCaveCrossr_col
+	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_scr , CartFile1_Start_3fElvenSwordattheCaveCrossr_scr
+
+	!by $40
+	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_bin , CartFile1_Start_40MysticalCavernSpiralStairca_bin
+	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_scl , CartFile1_Start_40MysticalCavernSpiralStairca_scl
+	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_col , CartFile1_Start_40MysticalCavernSpiralStairca_col
+	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_scr , CartFile1_Start_40MysticalCavernSpiralStairca_scr
+	
+	; End of the list
+	!by 0
+
+; Since the code below enables cart banks we check the code isn't under BASIC or the cartridge
++MCheckNotInBASIC
++MCheckNotInMemoryRange_C64Cartridge_Lo_8K
 
 !zn
 EnablePrompt !by 0
@@ -532,9 +564,12 @@ AnyPromptDisplayed !by 0
 .testBlock
 	ldy #0
 	lda (ZPUnused0),y
-	bne .okBlock
+	bne .notEnd
+
+	; Exit, no valid image found
 	rts
-.okBlock
+
+.notEnd
 	cmp $4911
 	beq .showLocationImage
 	+MAddU8ToAddr16 kLocations_size , ZPUnused0 , ZPUnused1
@@ -587,35 +622,6 @@ AnyPromptDisplayed !by 0
 	rts
 
 !source "stdlib\MemoryCopy.a"
-
-!macro MBankData .bank , .address {
-	!by .bank
-	!word .address
-}
-
-kLocations_size = 1 + (3*4)
-Locations
-	!by $3e
-	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_bin , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_bin
-	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_scl , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_scl
-	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_col , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_col
-	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_scr , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_scr
-
-	!by $3f
-	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_bin , CartFile1_Start_3fElvenSwordattheCaveCrossr_bin
-	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_scl , CartFile1_Start_3fElvenSwordattheCaveCrossr_scl
-	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_col , CartFile1_Start_3fElvenSwordattheCaveCrossr_col
-	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_scr , CartFile1_Start_3fElvenSwordattheCaveCrossr_scr
-
-	!by $40
-	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_bin , CartFile1_Start_40MysticalCavernSpiralStairca_bin
-	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_scl , CartFile1_Start_40MysticalCavernSpiralStairca_scl
-	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_col , CartFile1_Start_40MysticalCavernSpiralStairca_col
-	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_scr , CartFile1_Start_40MysticalCavernSpiralStairca_scr
-	
-	; End of the list
-	!by 0
-
 
 !zn
 CopyLocationImage
