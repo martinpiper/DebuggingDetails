@@ -454,7 +454,11 @@ MyIRQ
 	lda #kEZPFlagShiftKeys_Commodore
 	bit EZPFlagShiftKeys
 	beq .notgotCommodoreKey
+	+MPushAddr8_A ZPUnused0
+	+MPushAddr8_A ZPUnused1
 	jsr .gotCommodoreKey
+	+MPopAddr8_A ZPUnused1
+	+MPopAddr8_A ZPUnused0
 .notgotCommodoreKey
 
 	; Regularly update the screen chars to the bitmap for the bottom line
@@ -523,20 +527,37 @@ BackupIRQ = *+1
 AnyPromptDisplayed !by 0
 
 .gotCommodoreKey
-	inc VIC2BorderColour
-	jsr .waitForReleaseCommodore
+	; Find any matching location image
+	+MWordValueToAddress_A Locations , ZPUnused0
+.testBlock
+	ldy #0
+	lda (ZPUnused0),y
+	bne .okBlock
+	rts
+.okBlock
+	cmp $4911
+	beq .showLocationImage
+	+MAddU8ToAddr16 kLocations_size , ZPUnused0 , ZPUnused1
+	jmp .testBlock
 
+.showLocationImage
 	; Display the location image
 	+MByteValueToAddress_A  VIC2ScreenControlHDefault | kVIC2ScreenControlHBits_Multicolour , VIC2ScreenControlH
 
+	jsr CopyLocationImage
+
+	jsr .waitForReleaseCommodore
 	jsr .waitForPressCommodore
 	jsr .waitForReleaseCommodore
 
 	+MByteValueToAddress_A  VIC2ScreenControlHDefault , VIC2ScreenControlH
-
+	
 	+MPushAddr8_A ZPProcessorPort
 	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
 	jsr ClearBitmapScreen
+	+ClearScreenAt_AX BitmapColours , (VIC2Colour_Black << 4) | VIC2Colour_White
+	+ClearScreenAt_AX SCREENRAM , ' '
+
 	+MPopAddr8_A ZPProcessorPort
 
 	+MByteValueToAddress_A 200-FontLineHeight , drawingYPos
@@ -549,8 +570,6 @@ AnyPromptDisplayed !by 0
 	+MByteValueToAddress_A $4b , EZPKeyBuffer+3
 	+MByteValueToAddress_A $0d , EZPKeyBuffer+4
 
-	inc VIC2BorderColour
-	
 	rts
 
 .waitForReleaseCommodore
@@ -567,6 +586,108 @@ AnyPromptDisplayed !by 0
 	beq .waitForPressCommodore
 	rts
 
+!source "stdlib\MemoryCopy.a"
+
+!macro MBankData .bank , .address {
+	!by .bank
+	!word .address
+}
+
+kLocations_size = 1 + (3*4)
+Locations
+	!by $3e
+	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_bin , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_bin
+	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_scl , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_scl
+	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_col , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_col
+	+MBankData CartFile1_Bank_3eMistyRuinsBeneaththeSunlit_scr , CartFile1_Start_3eMistyRuinsBeneaththeSunlit_scr
+
+	!by $3f
+	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_bin , CartFile1_Start_3fElvenSwordattheCaveCrossr_bin
+	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_scl , CartFile1_Start_3fElvenSwordattheCaveCrossr_scl
+	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_col , CartFile1_Start_3fElvenSwordattheCaveCrossr_col
+	+MBankData CartFile1_Bank_3fElvenSwordattheCaveCrossr_scr , CartFile1_Start_3fElvenSwordattheCaveCrossr_scr
+
+	!by $40
+	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_bin , CartFile1_Start_40MysticalCavernSpiralStairca_bin
+	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_scl , CartFile1_Start_40MysticalCavernSpiralStairca_scl
+	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_col , CartFile1_Start_40MysticalCavernSpiralStairca_col
+	+MBankData CartFile1_Bank_40MysticalCavernSpiralStairca_scr , CartFile1_Start_40MysticalCavernSpiralStairca_scr
+	
+	; End of the list
+	!by 0
+
+
+!zn
+CopyLocationImage
+	+MPushAddr8_A ZPProcessorPort
+
+	; First backup the MBankData format data to the stack
+	ldy #1
+	ldx #kLocations_size - 1
+.bu1
+	lda (ZPUnused0),y
+	pha
+	iny
+	dex
+	bne .bu1
+	
+	; Now process each block
+!macro MPullDataInfo {
+	pla
+	sta ZPUnused1
+	pla
+	sta ZPUnused0
+	pla
+	+MACRO_CartSelectBank_8K_NoSEI_A
+}
+!macro MSetSource {
+	ldx ZPUnused0
+	ldy ZPUnused1
+	jsr MemoryCopy_SetSource
+}
+	; First the bitmap colour screen under the IO...
+	+MPullDataInfo
+	+MSetSource
+	+MWordValueTo_XY SCREENRAM
+	jsr MemoryCopy_SetDestination
+	+MWordValueTo_XY VIC2ScreenNumChars
+	jsr MemoryCopy_ForSize
+
+	+MPushAddr8_A ZPProcessorPort
+	+MByteValueToAddress_A ProcessorPortAllRAM , ZPProcessorPort
+	+MWordValueTo_XY SCREENRAM
+	jsr MemoryCopy_SetSource
+	+MWordValueTo_XY BitmapColours
+	jsr MemoryCopy_SetDestination
+	+MWordValueTo_XY VIC2ScreenNumChars
+	jsr MemoryCopy_ForSize
+	+MPopAddr8_A ZPProcessorPort
+
+	; Colours
+	+MPullDataInfo
+	+MSetSource
+	+MWordValueTo_XY COLOURRAM
+	jsr MemoryCopy_SetDestination
+	+MWordValueTo_XY VIC2ScreenNumChars
+	jsr MemoryCopy_ForSize
+	
+	; Screen background
+	+MPullDataInfo
+	ldy #0
+	lda (ZPUnused0),y
+	sta VIC2ScreenColour
+	
+	; Pixels
+	+MPullDataInfo
+	+MSetSource
+	+MWordValueTo_XY BitmapPixels
+	jsr MemoryCopy_SetDestination
+	+MWordValueTo_XY VIC2ScreenNumChars * VIC2CharByteSize
+	jsr MemoryCopy_ForSize
+	
+	+MPopAddr8_A ZPProcessorPort
+	rts
+	
 
 +MGuardAgainstIOSpaceUpwards *
 

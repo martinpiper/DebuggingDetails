@@ -7,6 +7,10 @@
 !source "stdlib/stdlib.a"
 !source "stdlib/Comparisons.a"
 
+CartSelectBank_ProcessorPort = ProcessorPortDefault
+CartKillBank_ProcessorPort = ProcessorPortDefault
+!source "MakeCart/asm/GMod2_Macros.a"
+
 !zn
 *=C64Cartridge_Lo_8K
 !word start
@@ -16,47 +20,32 @@
 start
 	+MStopInitStack_X
 	+InitKERNALIOSlowFull_AXY
-	jsr DoDataToMem
-	jmp 2061
+	+MCopyMemoryPageStartEndDest DoDataToMemStart , DoDataToMemEnd , DoDataToMemReal
 
-DataToMemStart
-!pseudopc $0801 {
-DataToMemStartReal
-	!bin "target/ZorkIIIMainPatched.prg",,2
-+MCheckNotInIOKernal
-DataToMemEndReal
-}
-
-DataToMemEnd
-DataToMemSize = DataToMemEnd - DataToMemStart
-
-!if DataToMemEndReal >= VIC {
-!error "DataToMemEndReal is over VIC"
-}
+	jmp DoDataToMemReal
 
 !zn
-DoDataToMem
-	+MWordValueToAddress_A DataToMemStart , ZPUnused0
-	+MWordValueToAddress_A DataToMemStartReal , ZPUnused2
+DoDataToMemStart
+!pseudopc VIC2_Bank3 {
+DoDataToMemReal
+	; These banks should be enough for the compressed patched game
+	lda #1
+	+MACRO_CartSelectBank_8K_NoSEI_A
+	+MCopyMemorySlowOnceFromToLength_A C64Cartridge_Lo_8K , BASICSTART , kSize_8K
+	lda #2
+	+MACRO_CartSelectBank_8K_NoSEI_A
+	+MCopyMemorySlowOnceFromToLength_A C64Cartridge_Lo_8K , BASICSTART + kSize_8K, kSize_8K
 
-	ldx #>kSize_8K
-	ldy #0
-.cl1
-	; This code is in ROM so we must use indirect addressing
-	lda (ZPUnused0),y
-	sta (ZPUnused2),y
-	iny
-	bne .cl1
-	inc ZPUnused1
-	inc ZPUnused3
-	dex
-	bne .cl1
-
-	rts
+	jmp 2061
++MCheckNotInIOKernal
+}
+DoDataToMemEnd
+!if (DoDataToMemEnd - DoDataToMemStart) > $100 {
+!error "oversized"
+}
 
 +MCheckNotInBASICUpwards
 
-+MCheckNotInKERNALServiceVectors
 
-*=C64Cartridge_Lo_8K + kSize_8K-1
-!by 0
+;*=C64Cartridge_Lo_8K + kSize_8K-1
+;!by 0
