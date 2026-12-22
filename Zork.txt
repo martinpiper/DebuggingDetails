@@ -600,12 +600,30 @@ Endless stair: https://github.com/historicalsource/zork3/blob/3ec9ed412b5f3cafe6
 > 4911 71
 	Tight Squeeze
 
+> 4911 70
+	Crystal Grotto
+> 4911 6e
+	Royal Hall
+> 4911 6c
+	Great Door
+	
+
 
 Then "look" in the game. See ZorkIIILocations.txt starting from location 01
 
 
 Manual https://infodoc.plover.net/manuals/zork3.pdf
 script command sends output to printer#4
+
+Tidy the location output in ZorkIIILocations.txt
+
+ChatGPT prompt for each location:
+Please draw these locations from Zork III in a consistent style suitable for inclusion in a text adventure game. Using the same atmospheric, painterly 16:9 style as the previous illustrations. Each location will be a new paragraph.
+
+Convert to Koala paint for each file
+https://micheldebree.nl/retropixels/
+Saturation 30
+
 
 
 
