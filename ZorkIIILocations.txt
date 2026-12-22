@@ -60,7 +60,7 @@ must command a wide view of the
 aqueduct.
 
 >L
-Aqueduct
+0b Aqueduct
 
 You are in a wide stone channel, part
 of the water supply system for the
@@ -72,7 +72,7 @@ This region is lit from above, although
 the source of light is not apparent.
 
 >L
-Key Room
+0c Key Room
 
 You are between some rock and a dark
 place, The room is lit dimly from
@@ -84,15 +84,15 @@ There is a strange key here. (outside
 the Endless Stair)
 
 >L
-Dark Place
+0d Dark Place
 
 
 >L
-Dark Place
+0e Dark Place
 
 
 >L
-Southern Shore
+0f Southern Shore
 
 You are on the south shore of the lake.
 Rock formations prevent movement to the
@@ -104,14 +104,14 @@ passage sloping steeply upward into the
 rock.
 
 >L
-Sacrificial Altar
+10 Sacrificial Altar
 
 
 >L
 
 
 >L
-Room 8
+12 Room 8
 
 This is a small chamber carved out of
 the rock at the end of a short crawl.
@@ -124,22 +124,22 @@ There is a Frobozz Magic Grue Repellent
 here. (outside the Endless Stair)
 
 >L
-Machine Room
+13 Machine Room
 
 
 >L
-Drafty Room
+14 Drafty Room
 
 
 >L
-Dead End
+15 Dead End
 
 You have come to a dead end in the
 mine.
 There is a small pile of coal here.
 
 >L
-Ladder Bottom
+16 Ladder Bottom
 
 This is a rather wide room. On one side
 is the bottom of a narrow wooden
@@ -150,7 +150,7 @@ passages leaving the room.
 
 
 >L
-Ladder Top
+18 Ladder Top
 
 This is a very small room. In the
 corner is a rickety wooden ladder,
@@ -159,7 +159,7 @@ descend. There is also a staircase
 leading upward.
 
 >L
-Timber Room
+19 Timber Room
 
 This is a long and narrow passage,
 which is cluttered with broken timbers.
@@ -223,7 +223,7 @@ A piece of bread is on the ground here.
 
 
 >L
-Scenic Vista
+2b Scenic Vista
 
 You are in a small chamber carved in
 the rock, with the sole exit to the
@@ -246,7 +246,7 @@ Endless Stair)
 
 
 >L
-Western Shore
+2d Western Shore
 
 You are on the western shore of the
 lake. The ground here is quite hard,
@@ -255,7 +255,7 @@ near the water's edge. The only path
 leads into the rock to the south.
 
 >L
-Underwater
+2e Underwater
 
 You are below the surface of the lake.
 It turns out that the lake is quite
@@ -271,7 +271,7 @@ hearty plants and algae live there.
 There is no fish visible now.
 
 >L
-On the Lake
+30 On the Lake
 
 You are floating on the surface of the
 lake. The water is ice cold and your
@@ -287,7 +287,7 @@ however.
 
 
 >L
-Aqueduct View
+32 Aqueduct View
 
 This is a small balcony carved into a
 near-vertical cliff. To the east,
@@ -306,7 +306,7 @@ northwest.
 
 
 >L
-Lake Shore
+34 Lake Shore
 
 You are in a wide cavern on the north
 shore of a small lake. Some polished
@@ -316,7 +316,7 @@ around the lake to the southwest. The
 cavern is dimly lit from above.
 
 >L
-Foggy Room
+35 Foggy Room
 
 You are in a dank passage filled with a
 wispy fog. A spooky passageway leads
@@ -328,7 +328,7 @@ rock and enters an eerie, shadowy land.
 
 
 >L
-Cliff Ledge
+37 Cliff Ledge
 
 This is a rock-strewn ledge near the
 base of a tall cliff. The bottom of the
@@ -352,7 +352,7 @@ The cliff is above you!
 You can't see any man here.
 
 >L
-Cliff
+3a Cliff
 
 This is a remarkable spot in the
 dungeon. Perhaps two hundred feet above
@@ -383,7 +383,7 @@ A piece of bread is on the ground here.
 
 
 >L
-Cliff Base
+3c Cliff Base
 
 You are at the base of a steep cliff.
 Directly above you is a wide ledge and
@@ -393,7 +393,7 @@ steeply climbing path and the ground
 becomes sandy toward the south.
 
 >L
-Hairpin Loop
+3d Hairpin Loop
 
 You are at a sharp turn on a narrow and
 steeply sloping path, strewn with
