@@ -562,7 +562,207 @@ north, east, south, and southwest.
 >L
 
 
->
+
+
+
+
+>L
+5c Museum Entrance
+This appears to be an unfinished
+entranceway to the Royal Museum. There
+are doors to the east and north, and a
+blind stairway to the south. A heavy
+iron door to the west is closed and
+locked.
+Through the door you can hear voices
+which, from their sound, belong to
+military or police personnel.
+
+>L
+5d Jewel Room
+You are in a high-ceilinged chamber, in
+the center of which is a pedestal which
+is the intended home of the Crown
+Jewels of the Great Underground Empire:
+a jewelled knife, a golden ring, and
+the royal sceptre. The room is, by
+appearances, unfinished.
+Through the door you can hear voices
+which, from their sound, belong to
+military or police personnel.
+
+>L
+5e There is no robot here.
+
+>L
+5f Technology Museum
+You are in a large, unfinished room,
+probably intended to be a part of the
+Royal Museum.
+Through the door you can hear voices
+which, from their sound, belong to
+military or police personnel.
+
+>L
+60 Technology Museum
+This is a large hall which hosted the
+technological exhibits of the Great
+Underground Empire. A door to the south
+is open.
+
+>L
+61 Jewel Room
+You are in a high-ceilinged chamber in
+the middle of which sits a tall, round
+steel cage, which is securely locked.
+In the middle of the cage is a pedestal
+on which sit the Crown Jewels of the
+Great Underground Empire: a sceptre, a
+jewelled knife, and a golden ring. A
+small bronze plaque, now tarnished, is
+on the cage.
+
+>L
+62 Museum Entrance
+This is the entrance to the Royal
+Museum, the finest and grandest in the
+Great Underground Empire. To the south,
+down a few steps, is the entrance to
+the Royal Puzzle and to the east,
+through a stone door, is the Royal
+Jewel Collection. A wooden door to the
+north is open and leads to the Museum
+of Technology. To the west is a great
+iron door, rusted shut. To its left,
+however, is a cleft in the rock
+providing a western route away from the
+museum.
+
+>L
+63 Side Room
+You are in a narrow room, lit from
+above. A flight of steps leads up
+toward the north, and a metal door
+leads to the east.
+
+>L
+64 Royal Puzzle Entrance
+This is a small square room, in the
+middle of which is a perfectly round
+hole through which you can discern the
+floor some ten feet below. The place
+under the hole is dark, but it appears
+to be completely enclosed in rock. In
+any event, it doesn't seem likely that
+you could climb back up. Exits are west
+and, up a few steps, north.
+
+>L
+65 Technology Museum
+This is a large hall which hosted the
+technological exhibits of the Great
+Underground Empire. A door to the south
+is open.
+Directly in front of you is a large
+golden machine, which has a seat with a
+console in front. On the console is a
+single button and a dial connected to a
+three-digit display which reads 948.
+The machine is suprisingly shiny and
+shows few signs of age.
+A strange grey machine, shaped somewhat
+like a clothes dryer, is on one side of
+the room. On the other side of the hall
+is a powerful-looking black machine, a
+tight tangle of wires, pipes, and
+motors.
+A plaque is mounted near the door. The
+writing is faded, however, and cannot
+be made out clearly. The two machines
+seem to be in bad shape, rusting in
+many spots.
+
+>L
+*** Use location 61 for this ***
+66 Jewel Room
+You are in a high-ceilinged chamber in
+the middle of which sits a tall, round
+steel cage, which is securely locked.
+In the middle of the cage is a pedestal
+on which sit the Crown Jewels of the
+Great Underground Empire: a sceptre, a
+jewelled knife, and a golden ring. A
+small bronze plaque, now tarnished, is
+on the cage.
+
+>L
+
+>L
+
+
+>L
+*** Use location 62 for this ***
+69 Museum Entrance
+
+This is the entrance to the Royal
+Museum, the finest and grandest in the
+Great Underground Empire. To the south,
+down a few steps, is the entrance to
+the Royal Puzzle and to the east,
+through a stone door, is the Royal
+Jewel Collection. A wooden door to the
+north is open and leads to the Museum
+of Technology. To the west is a great
+iron door, rusted shut. To its left,
+however, is a cleft in the rock
+providing a western route away from the
+museum.
+
+>L
+
+
+>L
+
+
+>L
+6c Great Door
+
+You are in the southern half of a
+monumental hall. To the east lies a
+tremendous iron door which appears to
+be rusted shut.
+
+>L
+
+
+>L
+6e Royal Hall
+
+This is the north end of a large hall
+with a vaulted ceiling. A long, tiled
+hallway leads north through a tall
+arch. Although the origin or purpose of
+this room is unclear, there is a large
+rendering of the Royal Seal of Lord
+Dimwit Flathead carved on the wall.
+
+>L
+
+
+>L
+70 Crystal Grotto
+
+This is a chamber of breathtaking
+beauty. Mighty stalagmites form
+structured shapes of rock, encrusted
+with crystalline formations.
+Phosphorescent mosses, fed by a trickle
+of water from some unseen source above,
+make the crystals glow and sparkle with
+every color of the rainbow. There is an
+opening to the west, and a man-made
+passage heads south.
+
 
 
 71 Tight Squeeze

@@ -9,6 +9,7 @@
 
 CartSelectBank_ProcessorPort = ProcessorPortDefault
 CartKillBank_ProcessorPort = ProcessorPortDefault
+;!source "MakeCart/asm/EasyFlash_Macros.a"
 !source "MakeCart/asm/GMod2_Macros.a"
 
 !zn
@@ -18,6 +19,12 @@ CartKillBank_ProcessorPort = ProcessorPortDefault
 +M_CBM80
 
 start
+!ifdef EASYFLASH_CONTROL_16K {
+	; EasyFlash defaults to Ultimax mode and we want RAM at $c000 so select bank 0 instead
+	lda #0
+	+MACRO_CartSelectBank_8K_NoSEI_A
+}
+
 	+MStopInitStack_X
 	+InitKERNALIOSlowFull_AXY
 	+MCopyMemoryPageStartEndDest DoDataToMemStart , DoDataToMemEnd , DoDataToMemReal

@@ -384,183 +384,185 @@ bread target\zorkiiisector2412.bin 24 12
 bread target\zorkiiisector2413.bin 24 13
 bread target\zorkiiisector2414.bin 24 14
 bread target\zorkiiisector2415.bin 24 15
-bread target\zorkiiisector2500.bin 25 00
-bread target\zorkiiisector2501.bin 25 01
-bread target\zorkiiisector2502.bin 25 02
-bread target\zorkiiisector2503.bin 25 03
-bread target\zorkiiisector2504.bin 25 04
-bread target\zorkiiisector2505.bin 25 05
-bread target\zorkiiisector2506.bin 25 06
-bread target\zorkiiisector2507.bin 25 07
-bread target\zorkiiisector2508.bin 25 08
-bread target\zorkiiisector2509.bin 25 09
-bread target\zorkiiisector2510.bin 25 10
-bread target\zorkiiisector2511.bin 25 11
-bread target\zorkiiisector2512.bin 25 12
-bread target\zorkiiisector2513.bin 25 13
-bread target\zorkiiisector2514.bin 25 14
-bread target\zorkiiisector2515.bin 25 15
-bread target\zorkiiisector2600.bin 26 00
-bread target\zorkiiisector2601.bin 26 01
-bread target\zorkiiisector2602.bin 26 02
-bread target\zorkiiisector2603.bin 26 03
-bread target\zorkiiisector2604.bin 26 04
-bread target\zorkiiisector2605.bin 26 05
-bread target\zorkiiisector2606.bin 26 06
-bread target\zorkiiisector2607.bin 26 07
-bread target\zorkiiisector2608.bin 26 08
-bread target\zorkiiisector2609.bin 26 09
-bread target\zorkiiisector2610.bin 26 10
-bread target\zorkiiisector2611.bin 26 11
-bread target\zorkiiisector2612.bin 26 12
-bread target\zorkiiisector2613.bin 26 13
-bread target\zorkiiisector2614.bin 26 14
-bread target\zorkiiisector2615.bin 26 15
-bread target\zorkiiisector2700.bin 27 00
-bread target\zorkiiisector2701.bin 27 01
-bread target\zorkiiisector2702.bin 27 02
-bread target\zorkiiisector2703.bin 27 03
-bread target\zorkiiisector2704.bin 27 04
-bread target\zorkiiisector2705.bin 27 05
-bread target\zorkiiisector2706.bin 27 06
-bread target\zorkiiisector2707.bin 27 07
-bread target\zorkiiisector2708.bin 27 08
-bread target\zorkiiisector2709.bin 27 09
-bread target\zorkiiisector2710.bin 27 10
-bread target\zorkiiisector2711.bin 27 11
-bread target\zorkiiisector2712.bin 27 12
-bread target\zorkiiisector2713.bin 27 13
-bread target\zorkiiisector2714.bin 27 14
-bread target\zorkiiisector2715.bin 27 15
-bread target\zorkiiisector2800.bin 28 00
-bread target\zorkiiisector2801.bin 28 01
-bread target\zorkiiisector2802.bin 28 02
-bread target\zorkiiisector2803.bin 28 03
-bread target\zorkiiisector2804.bin 28 04
-bread target\zorkiiisector2805.bin 28 05
-bread target\zorkiiisector2806.bin 28 06
-bread target\zorkiiisector2807.bin 28 07
-bread target\zorkiiisector2808.bin 28 08
-bread target\zorkiiisector2809.bin 28 09
-bread target\zorkiiisector2810.bin 28 10
-bread target\zorkiiisector2811.bin 28 11
-bread target\zorkiiisector2812.bin 28 12
-bread target\zorkiiisector2813.bin 28 13
-bread target\zorkiiisector2814.bin 28 14
-bread target\zorkiiisector2815.bin 28 15
-bread target\zorkiiisector2900.bin 29 00
-bread target\zorkiiisector2901.bin 29 01
-bread target\zorkiiisector2902.bin 29 02
-bread target\zorkiiisector2903.bin 29 03
-bread target\zorkiiisector2904.bin 29 04
-bread target\zorkiiisector2905.bin 29 05
-bread target\zorkiiisector2906.bin 29 06
-bread target\zorkiiisector2907.bin 29 07
-bread target\zorkiiisector2908.bin 29 08
-bread target\zorkiiisector2909.bin 29 09
-bread target\zorkiiisector2910.bin 29 10
-bread target\zorkiiisector2911.bin 29 11
-bread target\zorkiiisector2912.bin 29 12
-bread target\zorkiiisector2913.bin 29 13
-bread target\zorkiiisector2914.bin 29 14
-bread target\zorkiiisector2915.bin 29 15
 
-bread target\zorkiiisector3000.bin 30 00
-bread target\zorkiiisector3001.bin 30 01
-bread target\zorkiiisector3002.bin 30 02
-bread target\zorkiiisector3003.bin 30 03
-bread target\zorkiiisector3004.bin 30 04
-bread target\zorkiiisector3005.bin 30 05
-bread target\zorkiiisector3006.bin 30 06
-bread target\zorkiiisector3007.bin 30 07
-bread target\zorkiiisector3008.bin 30 08
-bread target\zorkiiisector3009.bin 30 09
-bread target\zorkiiisector3010.bin 30 10
-bread target\zorkiiisector3011.bin 30 11
-bread target\zorkiiisector3012.bin 30 12
-bread target\zorkiiisector3013.bin 30 13
-bread target\zorkiiisector3014.bin 30 14
-bread target\zorkiiisector3015.bin 30 15
-bread target\zorkiiisector3100.bin 31 00
-bread target\zorkiiisector3101.bin 31 01
-bread target\zorkiiisector3102.bin 31 02
-bread target\zorkiiisector3103.bin 31 03
-bread target\zorkiiisector3104.bin 31 04
-bread target\zorkiiisector3105.bin 31 05
-bread target\zorkiiisector3106.bin 31 06
-bread target\zorkiiisector3107.bin 31 07
-bread target\zorkiiisector3108.bin 31 08
-bread target\zorkiiisector3109.bin 31 09
-bread target\zorkiiisector3110.bin 31 10
-bread target\zorkiiisector3111.bin 31 11
-bread target\zorkiiisector3112.bin 31 12
-bread target\zorkiiisector3113.bin 31 13
-bread target\zorkiiisector3114.bin 31 14
-bread target\zorkiiisector3115.bin 31 15
-bread target\zorkiiisector3200.bin 32 00
-bread target\zorkiiisector3201.bin 32 01
-bread target\zorkiiisector3202.bin 32 02
-bread target\zorkiiisector3203.bin 32 03
-bread target\zorkiiisector3204.bin 32 04
-bread target\zorkiiisector3205.bin 32 05
-bread target\zorkiiisector3206.bin 32 06
-bread target\zorkiiisector3207.bin 32 07
-bread target\zorkiiisector3208.bin 32 08
-bread target\zorkiiisector3209.bin 32 09
-bread target\zorkiiisector3210.bin 32 10
-bread target\zorkiiisector3211.bin 32 11
-bread target\zorkiiisector3212.bin 32 12
-bread target\zorkiiisector3213.bin 32 13
-bread target\zorkiiisector3214.bin 32 14
-bread target\zorkiiisector3215.bin 32 15
-bread target\zorkiiisector3300.bin 33 00
-bread target\zorkiiisector3301.bin 33 01
-bread target\zorkiiisector3302.bin 33 02
-bread target\zorkiiisector3303.bin 33 03
-bread target\zorkiiisector3304.bin 33 04
-bread target\zorkiiisector3305.bin 33 05
-bread target\zorkiiisector3306.bin 33 06
-bread target\zorkiiisector3307.bin 33 07
-bread target\zorkiiisector3308.bin 33 08
-bread target\zorkiiisector3309.bin 33 09
-bread target\zorkiiisector3310.bin 33 10
-bread target\zorkiiisector3311.bin 33 11
-bread target\zorkiiisector3312.bin 33 12
-bread target\zorkiiisector3313.bin 33 13
-bread target\zorkiiisector3314.bin 33 14
-bread target\zorkiiisector3315.bin 33 15
-bread target\zorkiiisector3400.bin 34 00
-bread target\zorkiiisector3401.bin 34 01
-bread target\zorkiiisector3402.bin 34 02
-bread target\zorkiiisector3403.bin 34 03
-bread target\zorkiiisector3404.bin 34 04
-bread target\zorkiiisector3405.bin 34 05
-bread target\zorkiiisector3406.bin 34 06
-bread target\zorkiiisector3407.bin 34 07
-bread target\zorkiiisector3408.bin 34 08
-bread target\zorkiiisector3409.bin 34 09
-bread target\zorkiiisector3410.bin 34 10
-bread target\zorkiiisector3411.bin 34 11
-bread target\zorkiiisector3412.bin 34 12
-bread target\zorkiiisector3413.bin 34 13
-bread target\zorkiiisector3414.bin 34 14
-bread target\zorkiiisector3415.bin 34 15
-bread target\zorkiiisector3500.bin 35 00
-bread target\zorkiiisector3501.bin 35 01
-bread target\zorkiiisector3502.bin 35 02
-bread target\zorkiiisector3503.bin 35 03
-bread target\zorkiiisector3504.bin 35 04
-bread target\zorkiiisector3505.bin 35 05
-bread target\zorkiiisector3506.bin 35 06
-bread target\zorkiiisector3507.bin 35 07
-bread target\zorkiiisector3508.bin 35 08
-bread target\zorkiiisector3509.bin 35 09
-bread target\zorkiiisector3510.bin 35 10
-bread target\zorkiiisector3511.bin 35 11
-bread target\zorkiiisector3512.bin 35 12
-bread target\zorkiiisector3513.bin 35 13
-bread target\zorkiiisector3514.bin 35 14
-bread target\zorkiiisector3515.bin 35 15
+*** At this point the sectors are blank
+rem bread target\zorkiiisector2500.bin 25 00
+rem bread target\zorkiiisector2501.bin 25 01
+rem bread target\zorkiiisector2502.bin 25 02
+rem bread target\zorkiiisector2503.bin 25 03
+rem bread target\zorkiiisector2504.bin 25 04
+rem bread target\zorkiiisector2505.bin 25 05
+rem bread target\zorkiiisector2506.bin 25 06
+rem bread target\zorkiiisector2507.bin 25 07
+rem bread target\zorkiiisector2508.bin 25 08
+rem bread target\zorkiiisector2509.bin 25 09
+rem bread target\zorkiiisector2510.bin 25 10
+rem bread target\zorkiiisector2511.bin 25 11
+rem bread target\zorkiiisector2512.bin 25 12
+rem bread target\zorkiiisector2513.bin 25 13
+rem bread target\zorkiiisector2514.bin 25 14
+rem bread target\zorkiiisector2515.bin 25 15
+rem bread target\zorkiiisector2600.bin 26 00
+rem bread target\zorkiiisector2601.bin 26 01
+rem bread target\zorkiiisector2602.bin 26 02
+rem bread target\zorkiiisector2603.bin 26 03
+rem bread target\zorkiiisector2604.bin 26 04
+rem bread target\zorkiiisector2605.bin 26 05
+rem bread target\zorkiiisector2606.bin 26 06
+rem bread target\zorkiiisector2607.bin 26 07
+rem bread target\zorkiiisector2608.bin 26 08
+rem bread target\zorkiiisector2609.bin 26 09
+rem bread target\zorkiiisector2610.bin 26 10
+rem bread target\zorkiiisector2611.bin 26 11
+rem bread target\zorkiiisector2612.bin 26 12
+rem bread target\zorkiiisector2613.bin 26 13
+rem bread target\zorkiiisector2614.bin 26 14
+rem bread target\zorkiiisector2615.bin 26 15
+rem bread target\zorkiiisector2700.bin 27 00
+rem bread target\zorkiiisector2701.bin 27 01
+rem bread target\zorkiiisector2702.bin 27 02
+rem bread target\zorkiiisector2703.bin 27 03
+rem bread target\zorkiiisector2704.bin 27 04
+rem bread target\zorkiiisector2705.bin 27 05
+rem bread target\zorkiiisector2706.bin 27 06
+rem bread target\zorkiiisector2707.bin 27 07
+rem bread target\zorkiiisector2708.bin 27 08
+rem bread target\zorkiiisector2709.bin 27 09
+rem bread target\zorkiiisector2710.bin 27 10
+rem bread target\zorkiiisector2711.bin 27 11
+rem bread target\zorkiiisector2712.bin 27 12
+rem bread target\zorkiiisector2713.bin 27 13
+rem bread target\zorkiiisector2714.bin 27 14
+rem bread target\zorkiiisector2715.bin 27 15
+rem bread target\zorkiiisector2800.bin 28 00
+rem bread target\zorkiiisector2801.bin 28 01
+rem bread target\zorkiiisector2802.bin 28 02
+rem bread target\zorkiiisector2803.bin 28 03
+rem bread target\zorkiiisector2804.bin 28 04
+rem bread target\zorkiiisector2805.bin 28 05
+rem bread target\zorkiiisector2806.bin 28 06
+rem bread target\zorkiiisector2807.bin 28 07
+rem bread target\zorkiiisector2808.bin 28 08
+rem bread target\zorkiiisector2809.bin 28 09
+rem bread target\zorkiiisector2810.bin 28 10
+rem bread target\zorkiiisector2811.bin 28 11
+rem bread target\zorkiiisector2812.bin 28 12
+rem bread target\zorkiiisector2813.bin 28 13
+rem bread target\zorkiiisector2814.bin 28 14
+rem bread target\zorkiiisector2815.bin 28 15
+rem bread target\zorkiiisector2900.bin 29 00
+rem bread target\zorkiiisector2901.bin 29 01
+rem bread target\zorkiiisector2902.bin 29 02
+rem bread target\zorkiiisector2903.bin 29 03
+rem bread target\zorkiiisector2904.bin 29 04
+rem bread target\zorkiiisector2905.bin 29 05
+rem bread target\zorkiiisector2906.bin 29 06
+rem bread target\zorkiiisector2907.bin 29 07
+rem bread target\zorkiiisector2908.bin 29 08
+rem bread target\zorkiiisector2909.bin 29 09
+rem bread target\zorkiiisector2910.bin 29 10
+rem bread target\zorkiiisector2911.bin 29 11
+rem bread target\zorkiiisector2912.bin 29 12
+rem bread target\zorkiiisector2913.bin 29 13
+rem bread target\zorkiiisector2914.bin 29 14
+rem bread target\zorkiiisector2915.bin 29 15
+rem 
+rem bread target\zorkiiisector3000.bin 30 00
+rem bread target\zorkiiisector3001.bin 30 01
+rem bread target\zorkiiisector3002.bin 30 02
+rem bread target\zorkiiisector3003.bin 30 03
+rem bread target\zorkiiisector3004.bin 30 04
+rem bread target\zorkiiisector3005.bin 30 05
+rem bread target\zorkiiisector3006.bin 30 06
+rem bread target\zorkiiisector3007.bin 30 07
+rem bread target\zorkiiisector3008.bin 30 08
+rem bread target\zorkiiisector3009.bin 30 09
+rem bread target\zorkiiisector3010.bin 30 10
+rem bread target\zorkiiisector3011.bin 30 11
+rem bread target\zorkiiisector3012.bin 30 12
+rem bread target\zorkiiisector3013.bin 30 13
+rem bread target\zorkiiisector3014.bin 30 14
+rem bread target\zorkiiisector3015.bin 30 15
+rem bread target\zorkiiisector3100.bin 31 00
+rem bread target\zorkiiisector3101.bin 31 01
+rem bread target\zorkiiisector3102.bin 31 02
+rem bread target\zorkiiisector3103.bin 31 03
+rem bread target\zorkiiisector3104.bin 31 04
+rem bread target\zorkiiisector3105.bin 31 05
+rem bread target\zorkiiisector3106.bin 31 06
+rem bread target\zorkiiisector3107.bin 31 07
+rem bread target\zorkiiisector3108.bin 31 08
+rem bread target\zorkiiisector3109.bin 31 09
+rem bread target\zorkiiisector3110.bin 31 10
+rem bread target\zorkiiisector3111.bin 31 11
+rem bread target\zorkiiisector3112.bin 31 12
+rem bread target\zorkiiisector3113.bin 31 13
+rem bread target\zorkiiisector3114.bin 31 14
+rem bread target\zorkiiisector3115.bin 31 15
+rem bread target\zorkiiisector3200.bin 32 00
+rem bread target\zorkiiisector3201.bin 32 01
+rem bread target\zorkiiisector3202.bin 32 02
+rem bread target\zorkiiisector3203.bin 32 03
+rem bread target\zorkiiisector3204.bin 32 04
+rem bread target\zorkiiisector3205.bin 32 05
+rem bread target\zorkiiisector3206.bin 32 06
+rem bread target\zorkiiisector3207.bin 32 07
+rem bread target\zorkiiisector3208.bin 32 08
+rem bread target\zorkiiisector3209.bin 32 09
+rem bread target\zorkiiisector3210.bin 32 10
+rem bread target\zorkiiisector3211.bin 32 11
+rem bread target\zorkiiisector3212.bin 32 12
+rem bread target\zorkiiisector3213.bin 32 13
+rem bread target\zorkiiisector3214.bin 32 14
+rem bread target\zorkiiisector3215.bin 32 15
+rem bread target\zorkiiisector3300.bin 33 00
+rem bread target\zorkiiisector3301.bin 33 01
+rem bread target\zorkiiisector3302.bin 33 02
+rem bread target\zorkiiisector3303.bin 33 03
+rem bread target\zorkiiisector3304.bin 33 04
+rem bread target\zorkiiisector3305.bin 33 05
+rem bread target\zorkiiisector3306.bin 33 06
+rem bread target\zorkiiisector3307.bin 33 07
+rem bread target\zorkiiisector3308.bin 33 08
+rem bread target\zorkiiisector3309.bin 33 09
+rem bread target\zorkiiisector3310.bin 33 10
+rem bread target\zorkiiisector3311.bin 33 11
+rem bread target\zorkiiisector3312.bin 33 12
+rem bread target\zorkiiisector3313.bin 33 13
+rem bread target\zorkiiisector3314.bin 33 14
+rem bread target\zorkiiisector3315.bin 33 15
+rem bread target\zorkiiisector3400.bin 34 00
+rem bread target\zorkiiisector3401.bin 34 01
+rem bread target\zorkiiisector3402.bin 34 02
+rem bread target\zorkiiisector3403.bin 34 03
+rem bread target\zorkiiisector3404.bin 34 04
+rem bread target\zorkiiisector3405.bin 34 05
+rem bread target\zorkiiisector3406.bin 34 06
+rem bread target\zorkiiisector3407.bin 34 07
+rem bread target\zorkiiisector3408.bin 34 08
+rem bread target\zorkiiisector3409.bin 34 09
+rem bread target\zorkiiisector3410.bin 34 10
+rem bread target\zorkiiisector3411.bin 34 11
+rem bread target\zorkiiisector3412.bin 34 12
+rem bread target\zorkiiisector3413.bin 34 13
+rem bread target\zorkiiisector3414.bin 34 14
+rem bread target\zorkiiisector3415.bin 34 15
+rem bread target\zorkiiisector3500.bin 35 00
+rem bread target\zorkiiisector3501.bin 35 01
+rem bread target\zorkiiisector3502.bin 35 02
+rem bread target\zorkiiisector3503.bin 35 03
+rem bread target\zorkiiisector3504.bin 35 04
+rem bread target\zorkiiisector3505.bin 35 05
+rem bread target\zorkiiisector3506.bin 35 06
+rem bread target\zorkiiisector3507.bin 35 07
+rem bread target\zorkiiisector3508.bin 35 08
+rem bread target\zorkiiisector3509.bin 35 09
+rem bread target\zorkiiisector3510.bin 35 10
+rem bread target\zorkiiisector3511.bin 35 11
+rem bread target\zorkiiisector3512.bin 35 12
+rem bread target\zorkiiisector3513.bin 35 13
+rem bread target\zorkiiisector3514.bin 35 14
+rem bread target\zorkiiisector3515.bin 35 15
 
 
 
@@ -607,6 +609,9 @@ Endless stair: https://github.com/historicalsource/zork3/blob/3ec9ed412b5f3cafe6
 > 4911 6c
 	Great Door
 	
+> 4911 5c
+	Museum Entrance
+	
 
 
 Then "look" in the game. See ZorkIIILocations.txt starting from location 01
@@ -618,7 +623,12 @@ script command sends output to printer#4
 Tidy the location output in ZorkIIILocations.txt
 
 ChatGPT prompt for each location:
+Original prompt:
+Please draw these locations from Zork III in a consistent style suitable for inclusion in a text adventure game. Each location will be a new paragraph.
+
+Revised prompt suggested by ChatGpt:
 Please draw these locations from Zork III in a consistent style suitable for inclusion in a text adventure game. Using the same atmospheric, painterly 16:9 style as the previous illustrations. Each location will be a new paragraph.
+
 
 Convert to Koala paint for each file
 https://micheldebree.nl/retropixels/
