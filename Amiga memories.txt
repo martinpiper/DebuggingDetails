@@ -787,6 +787,7 @@ Third version:
 
 
 VSCode: "C:\Users\marti\Downloads\VSCode-win32-x64-1.93.0\Code.exe"
+	Or: "C:\Users\marti\Downloads\VSCode-win32-x64-1.151.1\Code.exe"
 Search extensions: Ctrl-Shift-X
 	Name: Amiga C/C++ Compile, Debug & Profile
 	Id: BartmanAbyss.amiga-debug
@@ -804,6 +805,9 @@ Quick-start
 	either: open settings Ctrl+, and under Extensions > Amiga C/C++ Compile, Debug & Profile point Rom-paths: A500 to your Kickstart 1.3 ROM
 	or: open .vscode/launch.json and point "kickstart" to your Kickstart 1.3 ROM
 	Hit F5 to build and run a minimal sample project
+	Ctrl+Shift+D will open the "Run and Debug" panel which allows the various platform types to be executed/debugged.
+	Use a function breakpoint. In VS Code "Run and Debug" panel (Ctrl+Shift+D), click the + icon in the Breakpoints section and type main or _start.
+		>> Make sure Makefile compiles with -g (debug symbols enabled) and isn't inlining or stripping main via aggressive Link-Time Optimization (-flto).
 	If you prefer C++ instead of C, just rename main.c to main.cpp
 
 
