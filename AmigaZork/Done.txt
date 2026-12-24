@@ -57,3 +57,7 @@
 	>>>>>> Indicates the address 00C127B9 is the best match for the room number!
 		>> The offset is 0x34e1
 	>> Works: // Look for process data: 002D 722D 6800 XX2D
+
+
+
+	* Would be nice to have an icon for the exe...
