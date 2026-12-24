@@ -118,10 +118,12 @@ int main(void)
 
                     for (int i = 0 ; i < 6 ; i++)
                     {
+                        UBYTE *plane = planes[i];
                         int planeOffset = i * bytesPerRow;
+                        int thisRow = rowOffset;
                         for (int x = 0 ; x < bytesPerRow ; x++)
                         {
-                            planes[i][rowOffset + x] = tempRow[planeOffset + x];
+                            plane[thisRow++] = tempRow[planeOffset++];
                         }
                     }
                 }
