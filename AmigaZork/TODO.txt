@@ -1,0 +1,8 @@
+* Open a HAM Workbench screen, that behaves nicely with other processes etc...
+
+
+* Locate the running Zork III process
+	* And the location of the room value (like the C64 version)
+
+
+* Display the relevant location image

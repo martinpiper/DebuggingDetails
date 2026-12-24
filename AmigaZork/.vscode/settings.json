@@ -1,0 +1,6 @@
+{
+    "m68k.includePaths": [
+        "c:\\Users\\marti\\.vscode\\extensions\\bartmanabyss.amiga-debug-1.8.2\\bin\\win32\\opt\\m68k-amiga-elf\\sys-include"
+    ],
+    "m68k.vasm.provideDiagnostics": false
+}
