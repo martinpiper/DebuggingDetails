@@ -1,0 +1,6 @@
+* Open a HAM Workbench screen, that behaves nicely with other processes etc...
+
+
+* Display the relevant location image
+	* Need to parse data files from: https://www.png2amiga.app/
+    >> Example: out\0a.raw

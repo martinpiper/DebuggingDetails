@@ -1,10 +1,5 @@
-* Open a HAM Workbench screen, that behaves nicely with other processes etc...
-
-
 * Locate the running Zork III process
 	* And the location of the room value (like the C64 version)
+	>> https://ia600806.us.archive.org/view_archive.php?archive=/9/items/commodore-amiga-games-adf-z/Zork%20III%20-%20The%20Dungeon%20Master%20r17%20%281986%29%28Infocom%29.zip
+	>> "C:\Users\marti\Downloads\Zork III - The Dungeon Master r17 (1986)(Infocom).adf"
 
-
-* Display the relevant location image
-	https://www.png2amiga.app/
-	
