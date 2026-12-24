@@ -12,6 +12,28 @@
 #include <proto/intuition.h>
 #include <proto/graphics.h>
 #include <hardware/intbits.h>
+#include <string.h>
+#include <stddef.h>
+
+int strncmp(const char *s1, const char *s2, size_t n) {
+    while (n > 0 && *s1 && (*s1 == *s2)) {
+        s1++;
+        s2++;
+        n--;
+    }
+    if (n == 0) {
+        return 0;
+    }
+    return *(const unsigned char *)s1 - *(const unsigned char *)s2;
+}
+
+int strcmp(const char *s1, const char *s2) {
+    while (*s1 && (*s1 == *s2)) {
+        s1++;
+        s2++;
+    }
+    return *(const unsigned char *)s1 - *(const unsigned char *)s2;
+}
 
 struct ExecBase *SysBase;
 volatile struct Custom *custom;
@@ -23,14 +45,100 @@ struct GfxBase *GfxBase;
 __attribute__((always_inline)) inline short MouseLeft(){return !((*(volatile UBYTE*)0xbfe001)&64);}	
 __attribute__((always_inline)) inline short MouseRight(){return !((*(volatile UWORD*)0xdff016)&(1<<10));}
 
-static inline void WriteHAM16(PLANEPTR *planes, ULONG byteOffset, const UWORD p[6])
+/* Helper to check a single Exec List (TaskReady or TaskWait) */
+static struct Process *SearchTaskList(struct List *list, const char *targetName) {
+    struct Node *node;
+    for (node = list->lh_Head; node->ln_Succ != NULL; node = node->ln_Succ) {
+        struct Task *task = (struct Task *)node;
+
+        /* Only DOS Processes (NT_PROCESS) have SegLists */
+        if (task->tc_Node.ln_Type != NT_PROCESS) {
+            continue;
+        }
+
+        struct Process *proc = (struct Process *)task;
+
+        /* 1. Check standard Task/Process name (Workbench / CreateProc) */
+        if (task->tc_Node.ln_Name && strcmp(task->tc_Node.ln_Name, targetName) == 0) {
+            return proc;
+        }
+
+        /* 2. Check CLI CommandName if running inside a Shell/CLI */
+        if (proc->pr_CLI != 0) {
+            struct CommandLineInterface *cli = (struct CommandLineInterface *)BADDR(proc->pr_CLI);
+            if (cli->cli_CommandName != 0) {
+                /* BSTR: byte 0 is string length, followed by characters (not always null-terminated) */
+                UBYTE *bstr = (UBYTE *)BADDR(cli->cli_CommandName);
+                UBYTE len = bstr[0];
+                if (len == strlen(targetName) && strncmp((char *)&bstr[1], targetName, len) == 0) {
+                    return proc;
+                }
+            }
+        }
+    }
+    return NULL;
+}
+
+APTR GetProcessCodeStart(const char *procName) {
+    struct Process *proc = NULL;
+    APTR codeStart = NULL;
+
+    /* Prevent task switching while walking Exec's private task lists */
+    Forbid();
+
+    proc = SearchTaskList(&SysBase->TaskReady, procName);
+    if (!proc) {
+        proc = SearchTaskList(&SysBase->TaskWait, procName);
+    }
+
+    if (proc) {
+        BPTR segList = 0;
+
+        if (proc->pr_CLI != 0) {
+            /* For CLI programs, the loaded command's seglist is in cli_Module */
+            struct CommandLineInterface *cli = (struct CommandLineInterface *)BADDR(proc->pr_CLI);
+            segList = cli->cli_Module;
+        } else if (proc->pr_SegList != 0) {
+            /* For Workbench/CreateProc processes, user code is entry [3] of the SegList array */
+            BPTR *segArray = (BPTR *)BADDR(proc->pr_SegList);
+            segList = segArray[3];
+        }
+
+        if (segList != 0) {
+            /* BADDR(segList) points to NextSeg BPTR; +1 ULONG (4 bytes) is the first instruction */
+            ULONG *hunkPtr = (ULONG *)BADDR(segList);
+            codeStart = (APTR)(&hunkPtr[1]);
+        }
+    }
+
+    Permit();
+    return codeStart;
+}
+
+char *hexDigits = "0123456789abcdef";
+void dumpMemory(BYTE *start, int len)
 {
-    *(UWORD *)(planes[0] + byteOffset) = p[0];
-    *(UWORD *)(planes[1] + byteOffset) = p[1];
-    *(UWORD *)(planes[2] + byteOffset) = p[2];
-    *(UWORD *)(planes[3] + byteOffset) = p[3];
-    *(UWORD *)(planes[4] + byteOffset) = p[4];
-    *(UWORD *)(planes[5] + byteOffset) = p[5];
+    for (int i = 0 ; i < len ; i++)
+    {
+        char text[10];
+        text[0] = hexDigits[(start[i] >> 4) & 0x0f];
+        text[1] = hexDigits[start[i] & 0x0f];
+        text[2] = ' ';
+        Write(Output(), (APTR)text, 3);
+    }
+}
+
+void printHex(int value, int len)
+{
+    for (int i = 0 ; i < len / 2 ; i++)
+    {
+        char text[10];
+        text[0] = hexDigits[(value >> 4) & 0x0f];
+        text[1] = hexDigits[value & 0x0f];
+        text[2] = ' ';
+        Write(Output(), (APTR)text, 3);
+        value >>= 8;
+    }
 }
 
 int main(void)
@@ -61,6 +169,56 @@ int main(void)
     {
         Write(Output(), (APTR)"Got GfxBase\n", 12);
     }
+
+    UBYTE *processFound = 0;
+    while (!processFound)
+    {
+        Write(Output(), (APTR)"Waiting for Zork3...\n", 21);
+
+        processFound = GetProcessCodeStart("Zork3");
+        if (!processFound)
+        {
+            Delay(100);
+        }
+    }
+
+    printHex((int)processFound, 8);
+    Write(Output(), (APTR)"...\n", 4);
+    dumpMemory(processFound , 0x40);
+    Write(Output(), (APTR)"...\n", 4);
+
+    // Start backwards a bit...
+    processFound -= 0x10000;
+    int found = 0;
+    // Look for process data: 002D 722D 6800 XX2D
+    for (int i = 0 ; i < 0x80000 ; i++)
+    {
+        if ( (processFound[i + 0] == 0x00)
+            && (processFound[i + 1] == 0x2d)
+            && (processFound[i + 2] == 0x72)
+            && (processFound[i + 3] == 0x2d)
+            && (processFound[i + 4] == 0x68)
+            && (processFound[i + 5] == 0x00)
+//            && (processFound[i + 6] == 0x04)
+            && (processFound[i + 7] == 0x2d)
+        )
+        {
+            Write(Output(), (APTR)"Found Zork3\n", 12);
+            processFound += i;
+            processFound -= 0x18;
+            found = 1;
+            break;
+        }
+    }
+    if (!found)
+    {
+
+    }
+
+    printHex((int)processFound, 8);
+    Write(Output(), (APTR)"...\n", 4);
+    dumpMemory(processFound , 0x40);
+    Write(Output(), (APTR)"...\n", 4);
 
     BPTR file = Open((CONST_STRPTR)"0a.raw", MODE_OLDFILE);
     if (file)

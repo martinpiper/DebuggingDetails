@@ -4,3 +4,56 @@
 * Display the relevant location image
 	* Need to parse data files from: https://www.png2amiga.app/
     >> Example: out\0a.raw
+
+
+
+* Locate the running Zork III process
+	* And the location of the room value (like the C64 version)
+	>> https://ia600806.us.archive.org/view_archive.php?archive=/9/items/commodore-amiga-games-adf-z/Zork%20III%20-%20The%20Dungeon%20Master%20r17%20%281986%29%28Infocom%29.zip
+	>> "C:\Users\marti\Downloads\Zork III - The Dungeon Master r17 (1986)(Infocom).adf"
+	> UAE monitor, using commands while moving between the three locations with direction S and W. Working on the idea that the room numbers are the same as the C64 since the Z Machine data is meant to be portable...
+		C 0x40
+		C 0x3f
+		C 0x3e
+		>> 00C112A9 00C127B9 00C24E29 00C24E65 Found 4 possible addresses with 0x3A (58) (1 bytes)
+	>  Command: T
+		00C0F2D8: PROCESS 'Zork3'
+
+			  Waiting signals: 80000000
+			  SP: 00c10198 PC: 00fc1c4e
+		>> Does indicate the found memory addresses are within the Zork3 process...
+			  
+	m 00C112A9 4
+	00C112A9 3E00 C61D C800 0002 00DD D500 1DD7 0000  >...............
+	00C112B9 0040 DECD 001D E500 0000 40DE CE00 1DFA  .@........@.....
+	00C112C9 0000 0040 DECF 001E 0D00 0000 40DE D000  ...@........@...
+	00C112D9 1E1C 0000 0140 DED1 001E 2F00 0000 00DE  .....@..../.....
+
+	m 00C127B9 4
+	00C127B9 3E00 0000 0F00 0100 0000 0000 002D 7C00  >............-|.
+	00C127C9 0000 0100 0000 0000 002D 722D 6800 042D  .........-r-h..-
+	00C127D9 5E00 0100 0000 C600 0000 0000 0100 0000  ^...............
+	00C127E9 0000 0000 0000 0000 0000 0000 002D 5000  .............-P.
+
+	m 00C24E29 4
+	00C24E29 3E00 0001 8C01 4500 0000 CA00 0000 0001  >.....E.........
+	00C24E39 9401 FE00 0000 0001 AA01 1900 0000 0000  ................
+	00C24E49 0100 0000 3A00 0100 0100 3E00 0001 BC01  ....:.....>.....
+	00C24E59 7C00 0100 0000 0000 0000 0100 3E00 0A00  |...........>...
+
+	m 00C24E65 4
+	00C24E65 3E00 0A00 0000 0000 0000 0000 0000 0000  >...............
+	00C24E75 0000 0000 0000 0100 0001 F001 5000 2500  ............P.%.
+	00C24E85 0000 0000 C600 0100 0000 0000 0000 0000  ................
+	00C24E95 0000 0000 0000 0001 FE01 2800 2500 0000  ..........(.%...
+
+	>> The C64 version after moving to room 3e:
+	(C:$e5d1) m 4911
+	>C:4911  3e 00 00 00  04 00 01 00  00 00 00 00  00 2d 7c 00   >............-|.
+	>C:4921  00 00 01 00  00 00 00 00  00 2d 72 2d  68 00 02 2d   .........-r-h..-
+	>C:4931  5e 00 01 00  00 00 c6 00  00 00 00 00  01 00 00 00   ^...............
+	>C:4941  00 00 00 00  00 00 00 00  00 00 00 00  00 2d 50 00   .............-P.
+	
+	>>>>>> Indicates the address 00C127B9 is the best match for the room number!
+		>> The offset is 0x34e1
+	>> Works: // Look for process data: 002D 722D 6800 XX2D
