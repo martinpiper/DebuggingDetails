@@ -62,6 +62,12 @@ int main(void)
         Write(Output(), (APTR)"Got GfxBase\n", 12);
     }
 
+    BPTR file = Open((CONST_STRPTR)"0a.raw", MODE_OLDFILE);
+    if (file)
+    {
+        Write(Output(), (APTR)"Found file\n", 11);
+    }
+
     if (IntuitionBase && GfxBase)
     {
         struct NewScreen ns =
@@ -90,7 +96,39 @@ int main(void)
 #if 1
             PLANEPTR *planes = hamScreen->RastPort.BitMap->Planes;
             UWORD bytesPerRow = hamScreen->RastPort.BitMap->BytesPerRow; // 40 bytes for 320px wide
+#if 1
+            if (file)
+            {
+                UBYTE tempRow[(320*6)/8];
+                // Palette info first
+                Seek(file,(320*180*6)/8 , OFFSET_BEGINNING);
+                Read(file , tempRow , 16 * sizeof(UWORD));
+                for (int i = 0 ; i < 16 ; i++)
+                {
+                    UWORD pal = ((UWORD*)tempRow)[i];
+                    SetRGB4(vp, i, pal & 0xf, (pal >> 4) & 0xf, (pal >> 8) & 0xf);
+                }
+                
+                // Then pixels
+                Seek(file,0 , OFFSET_BEGINNING);
+                for (int row = 0 ; row < 180 ; row++)
+                {
+                    int rowOffset = row * bytesPerRow;
+                    Read(file , tempRow , sizeof(tempRow));
 
+                    for (int i = 0 ; i < 6 ; i++)
+                    {
+                        int planeOffset = i * bytesPerRow;
+                        for (int x = 0 ; x < bytesPerRow ; x++)
+                        {
+                            planes[i][rowOffset + x] = tempRow[planeOffset + x];
+                        }
+                    }
+                }
+            }
+
+#endif
+#if 0
             UWORD p[6] = {0, 0, 0, 0, 0, 0};
             for (int bit = 0; bit < 16; bit++)
             {
@@ -111,8 +149,9 @@ int main(void)
                     WriteHAM16(planes, rowOffset + (wordIdx * 2), p);
                 }
             }
-#else
-
+#endif
+#endif
+#if 0
             for (WORD y = 0; y < 256; y++)
             {
                 SetAPen(rp, 0);
