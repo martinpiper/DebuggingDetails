@@ -1280,8 +1280,7 @@ corridor. At the south end is a door
 and at the north end is an east-west
 corridor. The door is closed.
 The dungeon master is quietly leaning
-on his staff here. (outside the Endless
-Stair)
+on his staff here.
 
 >L
 
@@ -1389,8 +1388,7 @@ to be completely enclosed in rock. In
 any event, it doesn't seem likely that
 you could climb back up. Exits are west
 and, up a few steps, north.
-There is a warning note here. (outside
-the Endless Stair)
+There is a warning note here.
 
 >L
 

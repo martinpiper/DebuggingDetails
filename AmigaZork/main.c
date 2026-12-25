@@ -263,6 +263,17 @@ int main(void)
             while (!MouseRight())
             {
                 int currentRoom = processFound[0];
+                // Apply any special case remapping
+                if (currentRoom == 0x66)
+                {
+                    currentRoom = 0x61;
+                }
+                else if (currentRoom == 0x69)
+                {
+                    currentRoom = 0x62;
+                }
+
+                // If the room changes then try to load and render the image
                 if (oldRoom != currentRoom)
                 {
                     oldRoom = currentRoom;
