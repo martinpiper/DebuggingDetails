@@ -189,10 +189,10 @@ int main(void)
         processFound = GetProcessCodeStart("Zork3");
         if (processFound)
         {
-                printHex((int)processFound, 8);
-                Write(Output(), (APTR)"...\n", 4);
-                dumpMemory(processFound , 0x40);
-                Write(Output(), (APTR)"...\n", 4);
+//                printHex((int)processFound, 8);
+//                Write(Output(), (APTR)"...\n", 4);
+//                dumpMemory(processFound , 0x40);
+//                Write(Output(), (APTR)"...\n", 4);
 
                 int found = 0;
                 // Look for process data: 002D 722D 6800 XX2D
@@ -226,10 +226,10 @@ int main(void)
         }
     }
 
-    printHex((int)processFound, 8);
-    Write(Output(), (APTR)"...\n", 4);
-    dumpMemory(processFound , 0x40);
-    Write(Output(), (APTR)"...\n", 4);
+//    printHex((int)processFound, 8);
+//    Write(Output(), (APTR)"...\n", 4);
+//    dumpMemory(processFound , 0x40);
+//    Write(Output(), (APTR)"...\n", 4);
 
     if (IntuitionBase && GfxBase)
     {
@@ -314,10 +314,7 @@ int main(void)
                                 UBYTE *plane = planes[i];
                                 int planeOffset = i * bytesPerRow;
                                 int thisRow = rowOffset;
-                                for (int x = 0 ; x < bytesPerRow ; x++)
-                                {
-                                    plane[thisRow++] = tempRow[planeOffset++];
-                                }
+                                memcpy(plane + rowOffset , tempRow + (i * bytesPerRow) , bytesPerRow);
                             }
                         }
 
