@@ -767,3 +767,654 @@ passage heads south.
 
 71 Tight Squeeze
 This is a very low and narrow passage leading east to west.
+
+
+
+
+>LOOKK 85
+I don't know the word 'lookk'.
+
+>L
+85 Treasury of Zork
+
+This is a large room, richly appointed
+in a style that bespeaks exquisite
+taste. To judge from its contents, it
+is the ultimate storehouse of the
+wealth of the Great Underground Empire.
+
+There are chests here containing
+precious jewels, mountains of zorkmids,
+rare paintings, ancient statuary, and
+beguiling curios.
+
+On one wall is an annotated map of the
+Empire, showing the locations of
+various troves of treasure, and of
+several superior scenic views.
+
+On a desk at the far end of the room
+may be found stock certificates
+representing a controlling interest in
+FrobozzCo International, the
+multinational conglomerate and parent
+company of the Frobozz Magic Boat Co.,
+etc.
+
+
+>L
+
+
+>L
+87 Prison Cell
+
+You are in a bare prison cell. Its
+wooden door is securely fastened, and
+you can see only flames and smoke
+through its small window. On the south
+wall is a bronze door which seems to be
+closed.
+
+>L
+
+
+>L
+89 Prison Cell
+
+You are in a bare prison cell. Its
+wooden door is securely fastened, and
+you can see only flames and smoke
+through its small window.
+
+>WAS 89
+I don't know the word 'was'.
+
+>L
+8a Prison Cell
+
+You are in a featureless prison cell.
+You can see through the small window in
+the closed door in front of you the
+parapet, and, behind that, smoke and
+flames rising from a fiery pit.
+
+>L
+8b Parapet
+
+You are standing behind a stone
+retaining wall which rims a large
+parapet overlooking a fiery pit. It is
+difficult to see through the smoke and
+flame which fills the pit, but it seems
+to be more or less bottomless. The pit
+itself is circular, about two hundred
+feet in diameter, and is fashioned of
+roughly hewn stone. The flames generate
+considerable heat, so it is rather
+uncomfortable standing here.
+There is an object here which looks
+like a sundial. On it are an indicator
+arrow and (in the center) a large
+button. On the face of the dial are
+numbers 1 through 8. The indicator
+points to the number 1.
+To the south, across a narrow corridor,
+is a prison cell.
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+8f North Corridor
+
+This is a wide east-west corridor which
+opens onto a northern parapet at its
+center. You can see flames and smoke as
+you peer towards the parapet. The
+corridor turns south at either end, and
+in the center of the south wall is a
+heavy wooden door with a small window
+barred with iron. The door is closed.
+
+>IS 90
+What do you want to is the 90 in?
+
+>L
+90 Dungeon Entrance
+
+You are in a north-south hallway which
+ends, to the north, at a large wooden
+door.
+The corridor continues south.
+The wooden door has a barred panel in
+it at about head height. The door
+itself is closed.
+
+>L
+
+
+>L
+
+
+>L
+93 South Corridor
+
+You are in an east-west corridor which
+turns north at its eastern and western
+ends. The walls are made of the finest
+marble. An additional passage leads
+south at the center of the corridor.
+
+>L
+94 West Corridor
+
+This is a hall with polished marble
+walls. It widens slightly as it turns
+east at its northern and southern ends.
+
+>L
+95 East Corridor
+
+This is a hall with polished marble
+walls. It widens slightly as it turns
+west at its northern and southern ends.
+
+>L
+
+
+>L
+
+
+>IS 98
+What do you want to is the 98 in?
+
+>L
+98 Damp Passage
+
+This is a particularly damp spot even
+by dungeon standards. You can see a
+crossroads to the west, and two nearly
+identical passages lead east and
+northeast. A stone channel, wide and
+deep, steeply descends into the room
+from the south. It is covered with moss
+and lichen, and is far too slippery to
+climb. The channel crosses the room,
+but the opening where it once continued
+north is now blocked by rubble.
+
+>L
+99 Dead End
+
+You have come to the end of two
+adjoining passages to the west and the
+northwest.
+
+>L
+9a Engravings Room
+
+You are in a room with passages heading
+southwest and southeast. The north wall
+is ornately carved, filled with strange
+runes and writing in an unfamiliar
+language.
+
+>L
+9b Beam Room
+
+You are in the middle of a long
+north-south corridor whose walls are
+polished stone. A narrow red beam of
+light crosses the room at the north
+end, inches above the floor.
+The corridor continues north and south.
+
+>L
+
+
+>L
+9d Button Room
+
+You are standing at the southern end of
+a long, dimly lit hall. To the south,
+stairs ascend into darkness. To the
+north the corridor is illuminated by
+torches set high in the walls, out of
+reach. On one wall is a red button.
+
+>L
+9e Inside Mirror
+
+You are inside a rectangular box of
+wood whose structure is rather
+complicated. Four sides and the roof
+are filled in, and the floor is open.
+
+As you face the side opposite the
+entrance, two short sides of carved and
+polished wood are to your left and
+right. The left panel is mahogany, the
+right pine. The wall you face is red on
+its left half and black on its right.
+On the entrance side, the wall is white
+opposite the red part of the wall it
+faces, and yellow opposite the black
+section. The painted walls are at least
+twice the length of the unpainted ones.
+The ceiling is painted blue.
+
+In the floor is a stone channel about
+six inches wide and a foot deep. The
+channel is oriented in a north-south
+direction. In the exact center of the
+room the channel widens into a circular
+depression perhaps two feet wide.
+Incised in the stone around this area
+is a compass rose.
+
+Running from one short wall to the
+other at about waist height is a wooden
+bar, carefully carved and drilled. This
+bar is pierced in two places. The first
+hole is in the center of the bar (and
+thus the center of the room). The
+second is at the left end of the room
+(as you face opposite the entrance).
+Through each hole runs a wooden pole.
+
+The pole at the left end of the bar is
+short, extending about a foot above the
+bar, and ends in a hand grip. The pole
+has been dropped into a hole carved in
+the stone floor.
+
+The long pole at the center of the bar
+extends from the ceiling through the
+bar to the circular area in the stone
+channel. This bottom end of the pole
+has a T-bar a bit less than two feet
+long attached to it, and on the T-bar
+is carved an arrow. The arrow and T-bar
+are pointing west.
+
+>L
+9f Narrow Room
+
+You are in a narrow room, whose east
+wall is a large mirror.
+The opposite wall is solid rock.
+To the north is a large hallway.
+
+>IS A0
+I don't know the word 'a0'.
+
+>L
+a0 Narrow Room
+
+You are in a narrow room, whose west
+wall is a large mirror.
+The opposite wall is solid rock.
+To the north is a large hallway.
+
+>L
+a1 Narrow Room
+
+You are in a narrow room, whose east
+wall is a large mirror.
+The opposite wall is solid rock.
+To the north and south are large
+hallways.
+
+>L
+a2 Narrow Room
+
+You are in a narrow room, whose west
+wall is a large mirror.
+The opposite wall is solid rock.
+To the north and south are large
+hallways.
+
+>L
+a3 Narrow Room
+
+You are in a narrow room, whose east
+wall is a large mirror.
+The opposite wall is solid rock.
+Somewhat to the north, identical stone
+statues face each other from pedestals
+on opposite sides of the corridor. The
+statues represent Guardians of Zork, a
+military order of ancient lineage. They
+are portrayed as heavily armored
+warriors standing at ease, hands
+clasped around formidable bludgeons.
+
+>L
+a4 Narrow Room
+
+You are in a narrow room, whose west
+wall is a large mirror.
+The opposite wall is solid rock.
+Somewhat to the north, identical stone
+statues face each other from pedestals
+on opposite sides of the corridor. The
+statues represent Guardians of Zork, a
+military order of ancient lineage. They
+are portrayed as heavily armored
+warriors standing at ease, hands
+clasped around formidable bludgeons.
+
+>L
+a5 Narrow Room
+
+You are in a narrow room, whose east
+wall is a large mirror.
+The opposite wall is solid rock.
+To the east and west are the Guardians
+of Zork, in perfect symmetry. From
+here, it's hard to tell which of the
+two is a reflection!
+
+>L
+a6 Narrow Room
+
+You are in a narrow room, whose west
+wall is a large mirror.
+The opposite wall is solid rock.
+To the east and west are the Guardians
+of Zork, in perfect symmetry. From
+here, it's hard to tell which of the
+two is a reflection!
+
+>L
+a7 Narrow Room
+
+You are in a narrow room, whose east
+wall is a large mirror.
+The opposite wall is solid rock.
+Somewhat to the south, identical stone
+statues face each other from pedestals
+on opposite sides of the corridor. The
+statues represent Guardians of Zork, a
+military order of ancient lineage. They
+are portrayed as heavily armored
+warriors standing at ease, hands
+clasped around formidable bludgeons.
+
+>L
+a8 Narrow Room
+
+You are in a narrow room, whose east
+wall is a large mirror.
+The opposite wall is solid rock.
+Somewhat to the south, identical stone
+statues face each other from pedestals
+on opposite sides of the corridor. The
+statues represent Guardians of Zork, a
+military order of ancient lineage. They
+are portrayed as heavily armored
+warriors standing at ease, hands
+clasped around formidable bludgeons.
+
+>L
+a9 Hallway
+
+This is a part of the long hallway. The
+east and west walls are dressed stone.
+In the center of the hall is a shallow
+stone channel. In the center of the
+room the channel widens into a large
+hole around which is engraved a compass
+rose.
+The hallway continues to the south.
+A large mirror fills the north side of
+the hallway.
+
+>IS AA
+I don't know the word 'aa'.
+
+>L
+aa Hallway
+
+This is a part of the long hallway. The
+east and west walls are dressed stone.
+In the center of the hall is a shallow
+stone channel. In the center of the
+room the channel widens into a large
+hole around which is engraved a compass
+rose.
+The corridor continues north and south.
+
+>L
+ab Hallway
+
+This is a part of the long hallway. The
+east and west walls are dressed stone.
+In the center of the hall is a shallow
+stone channel. In the center of the
+room the channel widens into a large
+hole around which is engraved a compass
+rose.
+Somewhat to the north, identical stone
+statues face each other from pedestals
+on opposite sides of the corridor. The
+statues represent Guardians of Zork, a
+military order of ancient lineage. They
+are portrayed as heavily armored
+warriors standing at ease, hands
+clasped around formidable bludgeons.
+A large mirror fills the south side of
+the hallway.
+
+>L
+ac Hallway
+
+This is a part of the long hallway. The
+east and west walls are dressed stone.
+In the center of the hall is a shallow
+stone channel. In the center of the
+room the channel widens into a large
+hole around which is engraved a compass
+rose.
+On either side of you are identical
+stone statues holding bludgeons. They
+appear ready to strike, though, for the
+moment, they remain impassive.
+The corridor continues north and south.
+
+>L
+
+I can't see any wooden wall here.
+
+>L
+ae Hallway
+
+This is a part of the long hallway. The
+east and west walls are dressed stone.
+In the center of the hall is a shallow
+stone channel. In the center of the
+room the channel widens into a large
+hole around which is engraved a compass
+rose.
+Somewhat to the south, identical stone
+statues face each other from pedestals
+on opposite sides of the corridor. The
+statues represent Guardians of Zork, a
+military order of ancient lineage. They
+are portrayed as heavily armored
+warriors standing at ease, hands
+clasped around formidable bludgeons.
+The corridor continues north.
+
+>L
+
+
+>IS B0
+I don't know the word 'b0'.
+
+>L
+
+I can't see any panel here.
+
+>L
+
+I can't see any mirror here.
+
+>L
+b2 Narrow Corridor
+
+You are in a narrow north-south
+corridor. At the south end is a door
+and at the north end is an east-west
+corridor. The door is closed.
+The dungeon master is quietly leaning
+on his staff here. (outside the Endless
+Stair)
+
+>L
+
+The dungeon master is quietly leaning
+on his staff here.
+
+>L
+
+The dungeon master isn't here.
+
+>L
+
+
+>L
+
+b6 narrow room
+You are in a narrow room, whose east
+wall is a large mirror.
+The opposite wall is solid rock.
+To the east and west are the Guardians
+of Zork, in perfect symmetry. From
+here, it's hard to tell which of the
+two is a reflection!
+
+>L
+
+
+>L
+
+
+>L
+
+There is an old book here.
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>IS C0
+I don't know the word 'c0'.
+
+>L
+
+I can't see any ladder here.
+
+>L
+c1 Room in a Puzzle
+
+You are in a small square room bounded
+to the north and west with marble walls
+and to the east and south with
+sandstone walls.
+
+>L
+
+
+>L
+c3 Side Room
+
+You are in a narrow room, lit from
+above. A flight of steps leads up
+toward the north, and a metal door
+leads to the east.
+
+>L
+
+The great rock contains:
+  A sword
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+c9 Royal Puzzle Entrance
+
+This is a small square room, in the
+middle of which is a perfectly round
+hole through which you can discern the
+floor some ten feet below. The place
+under the hole is dark, but it appears
+to be completely enclosed in rock. In
+any event, it doesn't seem likely that
+you could climb back up. Exits are west
+and, up a few steps, north.
+There is a warning note here. (outside
+the Endless Stair)
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>L
+
+
+>IS D0
+I don't know the word 'd0'.
+
+>L
+
+
+>
+
