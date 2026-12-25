@@ -166,7 +166,7 @@ int main(void)
     GfxBase = (struct GfxBase *)OpenLibrary((CONST_STRPTR)"graphics.library", 0);
 	DOSBase = (struct DosLibrary*)OpenLibrary((CONST_STRPTR)"dos.library", 0);
 
-	Write(Output(), (APTR)"Zork III Picture viewer - V1.0\n", 31);
+	Write(Output(), (APTR)"Zork III Picture viewer - V1.0.1\n", 33);
 
     if (DOSBase)
     {
@@ -309,12 +309,10 @@ int main(void)
                             int rowOffset = row * bytesPerRow;
                             Read(file , tempRow , sizeof(tempRow));
 
-                            for (int i = 0 ; i < 6 ; i++)
+                            int planeOffset = 0;
+                            for (int i = 0 ; i < 6 ; i++ , planeOffset += bytesPerRow)
                             {
-                                UBYTE *plane = planes[i];
-                                int planeOffset = i * bytesPerRow;
-                                int thisRow = rowOffset;
-                                memcpy(plane + rowOffset , tempRow + (i * bytesPerRow) , bytesPerRow);
+                                memcpy(planes[i] + rowOffset , tempRow + planeOffset , bytesPerRow);
                             }
                         }
 
