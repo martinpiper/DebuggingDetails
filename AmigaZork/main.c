@@ -12,7 +12,7 @@
 #include <proto/intuition.h>
 #include <proto/graphics.h>
 //#include <hardware/intbits.h>
-//#include <string.h>
+#include <string.h>
 #include <stddef.h>
 
 int strncmp(const char *s1, const char *s2, size_t n)
@@ -166,7 +166,7 @@ int main(void)
     GfxBase = (struct GfxBase *)OpenLibrary((CONST_STRPTR)"graphics.library", 0);
 	DOSBase = (struct DosLibrary*)OpenLibrary((CONST_STRPTR)"dos.library", 0);
 
-	Write(Output(), (APTR)"Zork III Picture viewer\n", 24);
+	Write(Output(), (APTR)"Zork III Picture viewer - V1.0\n", 31);
 
     if (DOSBase)
     {
@@ -194,8 +194,6 @@ int main(void)
                 dumpMemory(processFound , 0x40);
                 Write(Output(), (APTR)"...\n", 4);
 
-                // Start backwards a bit...
-                processFound -= 0x10000;
                 int found = 0;
                 // Look for process data: 002D 722D 6800 XX2D
                 for (int i = 0 ; i < 0x80000 ; i++)
@@ -233,12 +231,6 @@ int main(void)
     dumpMemory(processFound , 0x40);
     Write(Output(), (APTR)"...\n", 4);
 
-    BPTR file = Open((CONST_STRPTR)"0a.raw", MODE_OLDFILE);
-    if (file)
-    {
-        Write(Output(), (APTR)"Found file\n", 11);
-    }
-
     if (IntuitionBase && GfxBase)
     {
         struct NewScreen ns =
@@ -267,40 +259,63 @@ int main(void)
             PLANEPTR *planes = hamScreen->RastPort.BitMap->Planes;
             UWORD bytesPerRow = hamScreen->RastPort.BitMap->BytesPerRow; // 40 bytes for 320px wide
 
-            if (file)
-            {
-                UBYTE tempRow[(320*6)/8];
-                // Palette info first
-                Seek(file,(320*180*6)/8 , OFFSET_BEGINNING);
-                Read(file , tempRow , 16 * sizeof(UWORD));
-                for (int i = 0 ; i < 16 ; i++)
-                {
-                    UWORD pal = ((UWORD*)tempRow)[i];
-                    SetRGB4(vp, i, pal & 0xf, (pal >> 4) & 0xf, (pal >> 8) & 0xf);
-                }
-                
-                // Then pixels
-                Seek(file,0 , OFFSET_BEGINNING);
-                for (int row = 0 ; row < 180 ; row++)
-                {
-                    int rowOffset = row * bytesPerRow;
-                    Read(file , tempRow , sizeof(tempRow));
-
-                    for (int i = 0 ; i < 6 ; i++)
-                    {
-                        UBYTE *plane = planes[i];
-                        int planeOffset = i * bytesPerRow;
-                        int thisRow = rowOffset;
-                        for (int x = 0 ; x < bytesPerRow ; x++)
-                        {
-                            plane[thisRow++] = tempRow[planeOffset++];
-                        }
-                    }
-                }
-            }
-
+            int oldRoom = -1;
             while (!MouseRight())
             {
+                int currentRoom = processFound[0];
+                if (oldRoom != currentRoom)
+                {
+                    oldRoom = currentRoom;
+                    Write(Output(), (APTR)"Room change detected ", 21);
+                    printHex(currentRoom, 2);
+                    Write(Output(), (APTR)"\n", 1);
+
+                    char filename[100];
+                    const char *fullPath = "locations/0a.raw";
+                    memcpy(filename,fullPath,strlen(fullPath)+1);
+                   
+                    filename[10] = hexDigits[(currentRoom >> 4) & 0x0f];
+                    filename[11] = hexDigits[currentRoom & 0x0f];
+
+                    BPTR file = Open((CONST_STRPTR)filename, MODE_OLDFILE);
+                    if (file)
+                    {
+                        Write(Output(), (APTR)"Found file\n", 11);
+                        UBYTE tempRow[(320*6)/8];
+                        // Palette info first
+                        Seek(file,(320*180*6)/8 , OFFSET_BEGINNING);
+                        Read(file , tempRow , 16 * sizeof(UWORD));
+                        for (int i = 0 ; i < 16 ; i++)
+                        {
+                            UWORD pal = ((UWORD*)tempRow)[i];
+                            SetRGB4(vp, i, (pal >> 8) & 0xf, (pal >> 4) & 0xf, pal & 0xf);
+                        }
+                        
+                        // Then pixels
+                        Seek(file,0 , OFFSET_BEGINNING);
+                        for (int row = 0 ; row < 180 ; row++)
+                        {
+                            int rowOffset = row * bytesPerRow;
+                            Read(file , tempRow , sizeof(tempRow));
+
+                            for (int i = 0 ; i < 6 ; i++)
+                            {
+                                UBYTE *plane = planes[i];
+                                int planeOffset = i * bytesPerRow;
+                                int thisRow = rowOffset;
+                                for (int x = 0 ; x < bytesPerRow ; x++)
+                                {
+                                    plane[thisRow++] = tempRow[planeOffset++];
+                                }
+                            }
+                        }
+
+                        Close(file);
+                    }
+                }
+
+                Delay(10);
+
                 WaitTOF();
             }
 
