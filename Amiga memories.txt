@@ -809,6 +809,8 @@ Quick-start
 	Use a function breakpoint. In VS Code "Run and Debug" panel (Ctrl+Shift+D), click the + icon in the Breakpoints section and type main or _start.
 		>> Make sure Makefile compiles with -g (debug symbols enabled) and isn't inlining or stripping main via aggressive Link-Time Optimization (-flto).
 	If you prefer C++ instead of C, just rename main.c to main.cpp
+	Ctrl+Shift+P -> build shows Ctrl+Shift+B for build...
+	Menu->Terminal->Run Task... shows compile and clean
 
 
 
