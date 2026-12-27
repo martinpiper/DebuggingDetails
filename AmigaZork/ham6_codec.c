@@ -63,35 +63,6 @@ static void palette_maps(const uint8_t *pal, uint8_t *inv, uint8_t *fwd)
         for (i=0;i<64;++i) fwd[inv[i]]=(uint8_t)i;
 }
 
-/* Context features use reconstructed normalised pixel codes.
-   Missing left/above neighbours are zero, not prediction candidates. */
-static unsigned context_index(unsigned l, unsigned l2, unsigned a,
-                              unsigned x, unsigned prev_pred)
-{
-    (void)l; (void)l2; (void)a; (void)x; (void)prev_pred;
-#if HAM6_CONTEXT_MODE == 0
-    return l;
-#elif HAM6_CONTEXT_MODE == 1
-    return l2;
-#elif HAM6_CONTEXT_MODE == 2
-    return a;
-#elif HAM6_CONTEXT_MODE == 3
-    return l*4u+(a>>4);
-#elif HAM6_CONTEXT_MODE == 4
-    return l*4u+(l2>>4);
-#elif HAM6_CONTEXT_MODE == 5
-    return l*2u+(x&1u);
-#elif HAM6_CONTEXT_MODE == 6
-    return l*2u+(l==a);
-#elif HAM6_CONTEXT_MODE == 7
-    return l*2u+(l==l2);
-#elif HAM6_CONTEXT_MODE == 8
-    return l*2u+prev_pred;
-#else
-#error Unknown HAM6 context mode
-#endif
-}
-
 /* Bit reader: 0..8 bits, at most two input bytes per call. */
 typedef struct {
     const uint8_t *next, *end;
