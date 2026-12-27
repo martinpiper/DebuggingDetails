@@ -1,3 +1,5 @@
+#define FORCE_ROOM_RENDER 10
+
 #include "support/gcc8_c_support.h"
 #include <exec/types.h>
 #include <exec/execbase.h>
@@ -15,6 +17,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "ProcessSupport.h"
+#include "ham6_codec.h"
 
 struct ExecBase *SysBase;
 volatile struct Custom *custom;
@@ -26,7 +29,8 @@ struct GfxBase *GfxBase;
 __attribute__((always_inline)) inline short MouseLeft(){return !((*(volatile UBYTE*)0xbfe001)&64);}	
 __attribute__((always_inline)) inline short MouseRight(){return !((*(volatile UWORD*)0xdff016)&(1<<10));}
 
-
+__attribute__((section(".bss.MEMF_FAST"))) UBYTE tempCompressed[HAM6_RAW_SIZE];
+__attribute__((section(".bss.MEMF_FAST"))) UBYTE tempDecompressed[HAM6_RAW_SIZE];
 
 int main(void)
 {
@@ -52,6 +56,7 @@ int main(void)
         Write(Output(), (APTR)"Got GfxBase\n", 12);
     }
 
+#ifndef FORCE_ROOM_RENDER
     UBYTE *processFound = 0;
     while (!processFound)
     {
@@ -96,6 +101,7 @@ int main(void)
             Delay(100);
         }
     }
+#endif
 
 //    printHex((int)processFound, 8);
 //    Write(Output(), (APTR)"...\n", 4);
@@ -133,6 +139,9 @@ int main(void)
             int oldRoom = -1;
             while (!MouseRight())
             {
+#ifdef FORCE_ROOM_RENDER
+                int currentRoom = FORCE_ROOM_RENDER;
+#else
                 int currentRoom = processFound[0];
                 // Apply any special case remapping
                 if (currentRoom == 0x66)
@@ -143,6 +152,7 @@ int main(void)
                 {
                     currentRoom = 0x62;
                 }
+#endif
 
                 // If the room changes then try to load and render the image
                 if (oldRoom != currentRoom)
@@ -153,20 +163,28 @@ int main(void)
                     Write(Output(), (APTR)"\n", 1);
 
                     char filename[100];
-                    const char *fullPath = "locations/0a.raw";
+                    const char *fullPath = "compressed/0a.h6";
                     memcpy(filename,fullPath,strlen(fullPath)+1);
                    
-                    filename[10] = hexDigits[(currentRoom >> 4) & 0x0f];
-                    filename[11] = hexDigits[currentRoom & 0x0f];
+                    filename[11] = hexDigits[(currentRoom >> 4) & 0x0f];
+                    filename[12] = hexDigits[currentRoom & 0x0f];
 
                     BPTR file = Open((CONST_STRPTR)filename, MODE_OLDFILE);
                     if (file)
                     {
                         Write(Output(), (APTR)"Found file\n", 11);
-                        UBYTE tempRow[(320*6)/8];
-                        // Palette info first
-                        Seek(file,(320*180*6)/8 , OFFSET_BEGINNING);
-                        Read(file , tempRow , 16 * sizeof(UWORD));
+                        int bytesRead = Read(file , tempCompressed , sizeof(tempCompressed));
+                        Close(file);
+
+                        printHex(bytesRead,8);
+
+                        int ret = ham6_decompress(tempCompressed, bytesRead, tempDecompressed, sizeof(tempDecompressed));
+                        Write(Output(), (APTR)"ret\n", 4);
+
+                        printHex(ret,2);
+
+                        UBYTE *tempRow = tempDecompressed + ((320*180*6)/8);
+
                         for (int i = 0 ; i < 16 ; i++)
                         {
                             UWORD pal = ((UWORD*)tempRow)[i];
@@ -174,20 +192,18 @@ int main(void)
                         }
                         
                         // Then pixels
-                        Seek(file,0 , OFFSET_BEGINNING);
+                        tempRow = tempDecompressed;
                         for (int row = 0 ; row < 180 ; row++)
                         {
                             int rowOffset = row * bytesPerRow;
-                            Read(file , tempRow , sizeof(tempRow));
 
                             int planeOffset = 0;
                             for (int i = 0 ; i < 6 ; i++ , planeOffset += bytesPerRow)
                             {
-                                memcpy(planes[i] + rowOffset , tempRow + planeOffset , bytesPerRow);
+                                memcpy(planes[i] + rowOffset , tempRow , bytesPerRow);
+                                tempRow += bytesPerRow;
                             }
                         }
-
-                        Close(file);
                     }
                 }
 
