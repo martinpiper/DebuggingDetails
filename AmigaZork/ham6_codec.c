@@ -94,34 +94,46 @@ static unsigned context_index(unsigned l, unsigned l2, unsigned a,
 
 /* Bit reader: 0..8 bits, at most two input bytes per call. */
 typedef struct {
-    const uint8_t *buf;
-    uint32_t pos, limit;
+    const uint8_t *next, *end;
+    uint16_t cache, available;
 } BitReader;
 
-static int read_bits(BitReader *r, unsigned n, unsigned *out)
+static const uint16_t bitmask[9] = {
+    0, 1, 3, 7, 15, 31, 63, 127, 255
+};
+
+static inline int read_bits(BitReader *r, uint16_t n,
+                            uint16_t *out)
 {
-    unsigned offset, shift;
-    uint16_t v;
-    uint32_t index;
-    if (n>8 || r->pos>r->limit || n>r->limit-r->pos) return 0;
-    if (!n) { *out=0; return 1; }
-    index=r->pos>>3; offset=(unsigned)(r->pos&7u);
-    v=(uint16_t)((uint16_t)r->buf[index]<<8);
-    if (offset+n>8) v=(uint16_t)(v | r->buf[index+1]);
-    shift=16u-offset-n;
-    *out=(unsigned)((v>>shift)&((1u<<n)-1u));
-    r->pos+=n;
+    if (n > 8) return 0;
+
+    if (!n) {
+        *out = 0;
+        return 1;
+    }
+
+    if (r->available < n) {
+        if (r->next == r->end) return 0;
+
+        r->cache = (uint16_t)((r->cache << 8) |
+                             *r->next++);
+        r->available += 8;
+    }
+
+    r->available -= n;
+    *out = (r->cache >> r->available) & bitmask[n];
+
     return 1;
 }
 
 /* Row is still normalised; restore original palette indices during packing. */
 static void pack_row(const uint8_t *row, uint8_t *dst, const uint8_t *inv)
 {
-    unsigned x,k,b;
+    uint16_t x,k,b;
     for (x=0;x<W;x+=8) {
         uint8_t accum[6]={0,0,0,0,0,0};
         for (k=0;k<8;++k) {
-            unsigned pixel=inv[row[x+k]];
+            uint8_t pixel=inv[row[x+k]];
             for (b=0;b<6;++b)
                 accum[b]=(uint8_t)((accum[b]<<1)|((pixel>>b)&1u));
         }
@@ -129,56 +141,95 @@ static void pack_row(const uint8_t *row, uint8_t *dst, const uint8_t *inv)
     }
 }
 
+__attribute__((noinline))
 int ham6_decompress(const uint8_t *src, size_t src_len,
                     uint8_t *dst, size_t dst_cap)
 {
     uint8_t rows[HISTORY_ROWS][W], inv[64];
     const uint8_t *pal;
-    unsigned x,y,state,previous_prediction,n;
+    uint16_t x, y, state;
+    uint8_t previous_prediction;
+    uint16_t n;
     BitReader r;
     if (!src || !dst || src_len<33 || dst_cap<HAM6_RAW_SIZE ||
         src_len>HAM6_MAX_PACKED) return 0;
     pal=src+src_len-PALETTE;
     palette_maps(pal,inv,NULL);
-    r.buf=src; r.pos=8u; r.limit=(uint32_t)(src_len-PALETTE)*8u;
+    r.next = src + 1;
+    r.end = pal;
+    r.cache = 0;
+    r.available = 0;
     state=src[0];
     for (y=0;y<H;++y) {
         uint8_t *cur=rows[y%HISTORY_ROWS];
         const uint8_t *above=y?rows[(y-1)%HISTORY_ROWS]:NULL;
         const uint8_t *above2=y>1?rows[(y-2)%HISTORY_ROWS]:NULL;
         previous_prediction=0;
+        uint8_t ctx = 0;
         for (x=0;x<W;++x) {
-            unsigned l=x?cur[x-1]:0, l2=x>1?cur[x-2]:0;
-            unsigned a=above?above[x]:0;
-            unsigned ctx=context_index(l,l2,a,x,previous_prediction);
-            const Ham6Entry *e=&ham6_table[ham6_context_map[ctx]][state];
-            unsigned symbol=e->symbol, pixel;
+            const Ham6Entry *e = &ham6_table[ham6_context_map[ctx]][state];
+
+            uint8_t symbol = e->symbol;
+            uint16_t pixel;
             if (!read_bits(&r,e->bits,&n)) return 0;
             state=(unsigned)e->base+n;
             if (state>=256) return 0;
             previous_prediction=(symbol>=64 && symbol<HAM6_ESCAPE);
-            if (symbol==HAM6_ESCAPE) {
-                if (!read_bits(&r,6,&pixel)) return 0;
-            } else if (symbol>=64) {
-                unsigned i=symbol-64;
-                int py,px;
-                const uint8_t *row;
-                if (i>=HAM6_PRED_COUNT) return 0;
-                py=(int)y+ham6_dy[i]; px=(int)x+ham6_dx[i];
-                if (py<0 || px<0 || px>=(int)W || py>(int)y ||
-                    (py==(int)y && px>=(int)x)) return 0;
-                row=ham6_dy[i]==0?cur:ham6_dy[i]==-1?above:
-                    ham6_dy[i]==-2?above2:NULL;
-                if (!row) return 0;
-                pixel=row[(unsigned)px];
-            } else pixel=symbol;
+
+            if (symbol < 64) {
+                pixel = symbol;
+            } else {
+                switch (symbol) {
+                    case 64:
+                        if (x < 2) return 0;
+                        pixel = cur[x-2];
+                        break;
+
+                    case 65:
+                        if (!above) return 0;
+                        pixel = above[x];
+                        break;
+
+                    case 66:
+                        if (!x) return 0;
+                        pixel = cur[x-1];
+                        break;
+
+                    case 67:
+                        if (!above || !x) return 0;
+                        pixel = above[x-1];
+                        break;
+
+                    case 68:
+                        if (!above || x == W-1) return 0;
+                        pixel = above[x+1];
+                        break;
+
+                    case 69:
+                        if (!above2) return 0;
+                        pixel = above2[x];
+                        break;
+
+                    case HAM6_ESCAPE:
+                        if (!read_bits(&r, 6, &pixel)) return 0;
+                        break;
+
+                    default:
+                        return 0;
+                }
+            }
+
             if (pixel>=64) return 0;
-            cur[x]=(uint8_t)pixel;
+            cur[x] = (uint8_t)pixel;
+            ctx = (uint8_t)((pixel << 2) | (ctx >> 6));
         }
         pack_row(cur,dst+(size_t)y*PITCH,inv);
     }
-    if (state!=0 || r.pos>r.limit || r.limit-r.pos>7u) return 0;
-    while (r.pos<r.limit) if (!read_bits(&r,1,&n) || n) return 0;
+    if (state != 0 || r.next != r.end ||
+        r.available > 7 ||
+        (r.cache & bitmask[r.available]))
+        return 0;
+
     memcpy(dst+BITMAP,pal,PALETTE);
     return 1;
 }
