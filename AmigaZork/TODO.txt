@@ -5,3 +5,4 @@
 
 python C:\Work\DebuggingDetails\AmigaZork\ImageConvert\ImageConvert.py "C:\work\DebuggingDetails\AmigaZork\out\locations\0a.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw"
 c:\work\c64\bin\LZMPi.exe -no -cv "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw.cmp"
+c:\work\c64\bin\LZMPi.exe -no -cu "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw.cmpu"

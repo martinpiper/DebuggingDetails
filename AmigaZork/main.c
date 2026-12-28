@@ -18,7 +18,7 @@
 #include "DecompressV.h"
 #include "DecompressU.h"
 
-#define FORCE_LOCATION 10
+//#define FORCE_LOCATION 10
 
 struct ExecBase *SysBase;
 volatile struct Custom *custom;
