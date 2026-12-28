@@ -16,6 +16,8 @@
 #include <stddef.h>
 #include "ProcessSupport.h"
 
+#define FORCE_LOCATION 10
+
 struct ExecBase *SysBase;
 volatile struct Custom *custom;
 struct DosLibrary *DOSBase;
@@ -26,7 +28,7 @@ struct GfxBase *GfxBase;
 __attribute__((always_inline)) inline short MouseLeft(){return !((*(volatile UBYTE*)0xbfe001)&64);}	
 __attribute__((always_inline)) inline short MouseRight(){return !((*(volatile UWORD*)0xdff016)&(1<<10));}
 
-
+static UBYTE ChunkyScreen[65536];
 
 int main(void)
 {
@@ -52,6 +54,7 @@ int main(void)
         Write(Output(), (APTR)"Got GfxBase\n", 12);
     }
 
+#ifndef FORCE_LOCATION
     UBYTE *processFound = 0;
     while (!processFound)
     {
@@ -101,6 +104,7 @@ int main(void)
 //    Write(Output(), (APTR)"...\n", 4);
 //    dumpMemory(processFound , 0x40);
 //    Write(Output(), (APTR)"...\n", 4);
+#endif
 
     if (IntuitionBase && GfxBase)
     {
@@ -133,7 +137,11 @@ int main(void)
             int oldRoom = -1;
             while (!MouseRight())
             {
+#ifdef FORCE_LOCATION
+                int currentRoom = FORCE_LOCATION;
+#else
                 int currentRoom = processFound[0];
+#endif
                 // Apply any special case remapping
                 if (currentRoom == 0x66)
                 {
@@ -153,41 +161,42 @@ int main(void)
                     Write(Output(), (APTR)"\n", 1);
 
                     char filename[100];
-                    const char *fullPath = "locations/0a.raw";
+                    const char *fullPath = "compressed/0a.raw";
                     memcpy(filename,fullPath,strlen(fullPath)+1);
                    
-                    filename[10] = hexDigits[(currentRoom >> 4) & 0x0f];
-                    filename[11] = hexDigits[currentRoom & 0x0f];
+                    filename[11] = hexDigits[(currentRoom >> 4) & 0x0f];
+                    filename[12] = hexDigits[currentRoom & 0x0f];
 
                     BPTR file = Open((CONST_STRPTR)filename, MODE_OLDFILE);
                     if (file)
                     {
                         Write(Output(), (APTR)"Found file\n", 11);
-                        UBYTE tempRow[(320*6)/8];
                         // Palette info first
-                        Seek(file,(320*180*6)/8 , OFFSET_BEGINNING);
-                        Read(file , tempRow , 16 * sizeof(UWORD));
+                        Read(file , ChunkyScreen , sizeof(ChunkyScreen));
+                        Close(file);
+
                         for (int i = 0 ; i < 16 ; i++)
                         {
-                            UWORD pal = ((UWORD*)tempRow)[i];
+                            UWORD pal = ((UWORD*)ChunkyScreen)[i];
                             SetRGB4(vp, i, (pal >> 8) & 0xf, (pal >> 4) & 0xf, pal & 0xf);
                         }
                         
+                        UBYTE *chunkyPixels = ChunkyScreen + 32;
                         // Then pixels
-                        Seek(file,0 , OFFSET_BEGINNING);
                         for (int row = 0 ; row < 180 ; row++)
                         {
                             int rowOffset = row * bytesPerRow;
-                            Read(file , tempRow , sizeof(tempRow));
-
-                            int planeOffset = 0;
-                            for (int i = 0 ; i < 6 ; i++ , planeOffset += bytesPerRow)
+                            for (int column = 0 ; column < 320 ; column++ , chunkyPixels++)
                             {
-                                memcpy(planes[i] + rowOffset , tempRow + planeOffset , bytesPerRow);
+                                UBYTE chunkyPixel = *chunkyPixels;
+                                for (int i = 5 ; i >= 0 ; i--)
+                                {
+                                    planes[i][rowOffset + (column/8)] |= (chunkyPixel & 1) << (7-(column & 7));
+                                    chunkyPixel >>= 1;
+                                }
                             }
+                            rowOffset += 320/8;
                         }
-
-                        Close(file);
                     }
                 }
 
