@@ -183,19 +183,27 @@ int main(void)
                         
                         UBYTE *chunkyPixels = ChunkyScreen + 32;
                         // Then pixels
-                        for (int row = 0 ; row < 180 ; row++)
+                        int rowOffset = 0;
+                        for (int row = 0 ; row < 180 ; row++ , rowOffset += bytesPerRow)
                         {
-                            int rowOffset = row * bytesPerRow;
-                            for (int column = 0 ; column < 320 ; column++ , chunkyPixels++)
+                            int thisRowOffset = rowOffset;
+                            for (int column = 0 ; column < 320/8 ; column++ , thisRowOffset++)
                             {
-                                UBYTE chunkyPixel = *chunkyPixels;
-                                for (int i = 5 ; i >= 0 ; i--)
+                                for (int shift = 7 ; shift >= 0 ; shift--)
                                 {
-                                    planes[i][rowOffset + (column/8)] |= (chunkyPixel & 1) << (7-(column & 7));
-                                    chunkyPixel >>= 1;
+                                    UBYTE chunkyPixel = *chunkyPixels;
+                                    chunkyPixels++;
+
+                                    for (int i = 5 ; i >= 0 ; i--)
+                                    {
+                                        if (chunkyPixel & 1)
+                                        {
+                                            planes[i][thisRowOffset] |= 1 << shift;
+                                        }
+                                        chunkyPixel >>= 1;
+                                    }
                                 }
                             }
-                            rowOffset += 320/8;
                         }
                     }
                 }

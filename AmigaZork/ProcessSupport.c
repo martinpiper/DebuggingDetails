@@ -6,6 +6,8 @@
 #include <stddef.h>
 #include "ProcessSupport.h"
 
+extern struct DosLibrary *DOSBase;
+
 char *hexDigits = "0123456789abcdef";
 void dumpMemory(BYTE *start, int len)
 {
