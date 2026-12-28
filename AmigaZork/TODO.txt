@@ -6,3 +6,10 @@
 python C:\Work\DebuggingDetails\AmigaZork\ImageConvert\ImageConvert.py "C:\work\DebuggingDetails\AmigaZork\out\locations\0a.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw"
 c:\work\c64\bin\LZMPi.exe -no -cv "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw.cmp"
 c:\work\c64\bin\LZMPi.exe -no -cu "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw.cmpu"
+
+python C:\Work\DebuggingDetails\AmigaZork\ImageConvert\ImageConvert.py "C:\work\DebuggingDetails\AmigaZork\out\locations\40.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\40.raw"
+c:\work\c64\bin\LZMPi.exe -no -cu "C:\work\DebuggingDetails\AmigaZork\out\compressed\40.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\40.raw.cmpu"
+python C:\Work\DebuggingDetails\AmigaZork\ImageConvert\ImageConvert.py "C:\work\DebuggingDetails\AmigaZork\out\locations\3f.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\3f.raw"
+c:\work\c64\bin\LZMPi.exe -no -cu "C:\work\DebuggingDetails\AmigaZork\out\compressed\3f.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\3f.raw.cmpu"
+python C:\Work\DebuggingDetails\AmigaZork\ImageConvert\ImageConvert.py "C:\work\DebuggingDetails\AmigaZork\out\locations\3e.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\3e.raw"
+c:\work\c64\bin\LZMPi.exe -no -cu "C:\work\DebuggingDetails\AmigaZork\out\compressed\3e.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\3e.raw.cmpu"
