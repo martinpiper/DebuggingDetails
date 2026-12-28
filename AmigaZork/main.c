@@ -16,6 +16,7 @@
 #include <stddef.h>
 #include "ProcessSupport.h"
 #include "DecompressV.h"
+#include "DecompressU.h"
 
 #define FORCE_LOCATION 10
 
@@ -163,7 +164,7 @@ int main(void)
                     Write(Output(), (APTR)"\n", 1);
 
                     char filename[100];
-                    const char *fullPath = "compressed/0a.raw.cmp";
+                    const char *fullPath = "compressed/0a.raw.cmpu";
                     memcpy(filename,fullPath,strlen(fullPath)+1);
                    
                     filename[11] = hexDigits[(currentRoom >> 4) & 0x0f];
@@ -178,7 +179,8 @@ int main(void)
                         Close(file);
 
                         int destLen;
-                        DecompressV(ChunkyScreenCompressed,compSize,ChunkyScreen,&destLen);
+//                        DecompressV(ChunkyScreenCompressed,compSize,ChunkyScreen,&destLen);
+                        DecompressU(ChunkyScreenCompressed,compSize,ChunkyScreen,&destLen);
                         Write(Output(), (APTR)"Decomp\n", 7);
 
                         for (int i = 0 ; i < 16 ; i++)

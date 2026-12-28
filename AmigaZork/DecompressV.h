@@ -1,6 +1,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+#include "common.h"
 
 #define ADJUST_SHIFT 4
 
@@ -22,13 +23,6 @@ static const int NUM_CONTEXTS = (NUM_SINGLE_CONTEXTS + NUM_CONTEXT_GROUPS * CONT
 static const int NUMBER_CONTEXT_OFFSET = (NUM_SINGLE_CONTEXTS + CONTEXT_GROUP_OFFSET * CONTEXT_GROUP_SIZE);
 static const int NUM_NUMBER_CONTEXTS = 2;
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-
-typedef signed int s32;
-typedef signed short s16;
-typedef signed char s8;
 
 #define GBA_E_OK					0
 #define GBA_E_ERROR					(-1)
