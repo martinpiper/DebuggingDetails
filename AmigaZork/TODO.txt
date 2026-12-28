@@ -1,3 +1,7 @@
 * Track changes in Zork3 process memory and display the correct picture
 	* Need to convert the location graphics
 
+* Add compression to chunk pixel data
+
+python C:\Work\DebuggingDetails\AmigaZork\ImageConvert\ImageConvert.py "C:\work\DebuggingDetails\AmigaZork\out\locations\0a.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw"
+c:\work\c64\bin\LZMPi.exe -no -cv "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw" "C:\work\DebuggingDetails\AmigaZork\out\compressed\0a.raw.cmp"

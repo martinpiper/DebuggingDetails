@@ -15,6 +15,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "ProcessSupport.h"
+#include "DecompressV.h"
 
 #define FORCE_LOCATION 10
 
@@ -29,6 +30,7 @@ __attribute__((always_inline)) inline short MouseLeft(){return !((*(volatile UBY
 __attribute__((always_inline)) inline short MouseRight(){return !((*(volatile UWORD*)0xdff016)&(1<<10));}
 
 static UBYTE ChunkyScreen[65536];
+static UBYTE ChunkyScreenCompressed[65536];
 
 int main(void)
 {
@@ -161,7 +163,7 @@ int main(void)
                     Write(Output(), (APTR)"\n", 1);
 
                     char filename[100];
-                    const char *fullPath = "compressed/0a.raw";
+                    const char *fullPath = "compressed/0a.raw.cmp";
                     memcpy(filename,fullPath,strlen(fullPath)+1);
                    
                     filename[11] = hexDigits[(currentRoom >> 4) & 0x0f];
@@ -172,8 +174,12 @@ int main(void)
                     {
                         Write(Output(), (APTR)"Found file\n", 11);
                         // Palette info first
-                        Read(file , ChunkyScreen , sizeof(ChunkyScreen));
+                        int compSize = Read(file , ChunkyScreenCompressed , sizeof(ChunkyScreenCompressed));
                         Close(file);
+
+                        int destLen;
+                        DecompressV(ChunkyScreenCompressed,compSize,ChunkyScreen,&destLen);
+                        Write(Output(), (APTR)"Decomp\n", 7);
 
                         for (int i = 0 ; i < 16 ; i++)
                         {
@@ -230,3 +236,4 @@ int main(void)
 
     return 0;
 }
+
