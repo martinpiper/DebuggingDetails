@@ -189,7 +189,9 @@ int main(void)
                             int thisRowOffset = rowOffset;
                             for (int column = 0 ; column < 320/8 ; column++ , thisRowOffset++)
                             {
-                                for (int shift = 7 ; shift >= 0 ; shift--)
+                                UBYTE currentPlaneData[6] = {0,0,0,0,0,0};
+
+                                for (int shift = 1<<7 ; shift >= 1 ; shift >>= 1)
                                 {
                                     UBYTE chunkyPixel = *chunkyPixels;
                                     chunkyPixels++;
@@ -198,10 +200,15 @@ int main(void)
                                     {
                                         if (chunkyPixel & 1)
                                         {
-                                            planes[i][thisRowOffset] |= 1 << shift;
+                                            currentPlaneData[i] |= shift;
                                         }
                                         chunkyPixel >>= 1;
                                     }
+                                }
+
+                                for (int i = 5 ; i >= 0 ; i--)
+                                {
+                                    planes[i][thisRowOffset] = currentPlaneData[i];
                                 }
                             }
                         }
