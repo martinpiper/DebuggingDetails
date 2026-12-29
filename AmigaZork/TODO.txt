@@ -1,3 +1,1 @@
-* Track changes in Zork3 process memory and display the correct picture
-	* Need to convert the location graphics
-
+*

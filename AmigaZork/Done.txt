@@ -61,3 +61,9 @@
 
 
 	* Would be nice to have an icon for the exe...
+
+
+
+* Track changes in Zork3 process memory and display the correct picture
+	* Need to convert the location graphics
+
