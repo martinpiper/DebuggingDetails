@@ -188,7 +188,7 @@ static size_t DecompressionU_decompress(const unsigned char* pInputData, unsigne
 }
 
 
-int DecompressU( const u8 * source, u32 sourceLen ,u8 * dest, u32 * destLen )
+__attribute__((noipa)) int DecompressU( const u8 * source, u32 sourceLen ,u8 * dest, u32 * destLen )
 {
 	size_t ret = DecompressionU_decompress(source , dest , sourceLen , 0x10000);
 
